@@ -7,6 +7,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Build
 - Check if it builds with `--pack-dyn-relocs=relr`
 - Check if we need to specify stack size in flags using `LDFLAGS="-Wl,-z,stack-size=$size"` and `CPPFLAGS="-DTHREAD_STACK_SIZE=$size"` where `size=0x200000` (2 MB)
+### Package
+- Check if we need `python -> python3.14` and `python3 -> python3.14` symlinks
 
 ---
 

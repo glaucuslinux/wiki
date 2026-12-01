@@ -44,7 +44,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `sed`
 
 ## Does Not Replace
-- `file`; limited file` implementation
+- `file`; limited `file` implementation
 - `fping`; limited `ping` implementation
 - `iproute2`
 - `kbd`; busybox has better implementations
@@ -58,7 +58,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
   - `toybox mount` does `--bind` by default and auto detects `loop`
 - `wget2`; limited `wget` implementation
 
-## Additional binaries provided by `coreutils`
+## Additional binaries in `coreutils`
 1. `b2sum`
 2. `basenc`
 3. `chcon` (for SELinux)
@@ -73,10 +73,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 12. `ptx`
 13. `stdbuf`
 14. `sum`
-15. `tsort`
-16. `unexpand`
-17. `users` (provided by `shadow`)
-18. `vdir`
+15. `unexpand`
+16. `users` (provided by `shadow`)
+17. `vdir`
 
 ## Shell Builtins
 - `.` (POSIX) (bash, dash, oksh, yash)

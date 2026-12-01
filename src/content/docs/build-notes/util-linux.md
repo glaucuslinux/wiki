@@ -10,7 +10,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Use `autoreconf -vfis` as `./autogen.sh` requires GNU `gettext`, `gtkdocize` and `bison`
 - `tools/all_syscalls` hardcodes `gawk`
 - Explicitly specify `--bindir` and `--libdir` as it defaults to `/bin` and `/lib` even with `--prefix=/usr`
-- Use `kill` from `util-linux` instead of `procps-ng` (mainstream)
+- Use `kill` and `killall` from `toybox` instead and not from `util-linux` or `procps-ng`
 - We no longer need to provide `hwclock` from `util-linux` (or `toybox`) as `finit`'s `rtc` plugin fully replaces its functionality
 - `/etc/adjtime` should be `/var/lib/hwclock/adjtime` according to FHS (both Alpine and Arch are using an old directory version) https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch05s08.html#varlibhwclockStateDirectoryForHwclo
 - If the `adjtime` file does not exist, the default is `utc`
@@ -21,7 +21,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `more` depends on `libmagic` from `file`
 - Using `LIBS` instead of `LDFLAGS` does not ensure `nsss` and `utmps` are being linked
 - Uses `ncursesw` over `ncurses` so do not pass `--with-curses`
-- Provides `kill` but not `killall` which is provided by `toybox`
 - Use `su` from `toybox` or `util-linux` as recommended by `shadow`
 - `runuser` and `su` from `util-linux` both require `pam`
 - Disable `pg` as it uses `vidputs()` which is not provided by `netbsd-curses`
