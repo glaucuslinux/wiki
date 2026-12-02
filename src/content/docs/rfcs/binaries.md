@@ -206,6 +206,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 - sed:        toybox
 
+---
+
 ## grep
 ### Necessary
 - grep:       toybox
@@ -215,6 +217,62 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - fgrep:      toybox (`fgrep` included in `grep.c` and automatically uses `grep -F` instead)
 
 ---
+
+## e2fsprogs
+### Necessary
+- chattr:     toybox (`chattr` included in `lsattr.c`)
+- e2fsck:     e2fsprogs (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
+              toybox planned for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
+- lsattr:     toybox (`lsattr` included in `lsattr.c`)
+- mke2fs:     e2fsprogs (`mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`)
+              toybox planned for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
+- resize2fs:  e2fsprogs
+              toybox planned (see `toybox-0.8.13/www/roadmap.html`)
+- tune2fs:    e2fsprogs (`e2label` is a symlink to `tune2fs`)
+              toybox planned (see `toybox-0.8.13/www/roadmap.html`)
+
+### Unnecessary
+- badblocks:    e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- compile_et:   e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- debugfs:      e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- dumpe2fs:     e2fsprogs (`e2mmpstatus` is a symlink to `tune2fs`)
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e2freefrag:   e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e2image:      e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e2scrub:      e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e2scrub_all:  e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e2undo:       e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e4crypt:      e2fsprgs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- e4defrag:     e2fsprgs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- filefrag:     e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- fuse2fs:      e2fsprogs
+- logsave:      e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- mk_cmds:      e2fsprogs
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- mklost+found: e2fsprogs (`mke2fs` creates `/lost+found` automatically at format time, and `e2fsck` also creates it if missing)
+                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+
+---
+
+## util-linux
+### Necessary
+
+### Unnecessary
+- uuidd:        util-linux
+- uuidgen:      toybox
+
 
 ## Old
 No differences or additional tools in glaucus in:

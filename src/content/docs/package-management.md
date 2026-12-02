@@ -215,7 +215,12 @@ prepare() {
 - `cp -a` is not POSIX; use `cp -fPp` for files and `cp -fPpR` for directories
 - `cp -v` and `mv -v` are not POSIX; `rm -v` is POSIX though
 - `find -or` is not POSIX; use `find -o` alone
-- `ln -r` and `ln -n` are not POSIX; use `ln -fs` instead; prefer symbolic links to hard links, and relative links to absolute links
+- `find -delete` is not POSIX; use `find -exec rm -f {} +` instead
+  - prefer `-exec rm -f {} +` to `-exec rm -f {} \;` for a single `rm` invocation on aggregated pathnames
+  - no need to single quote `'{}'` according to POSIX (at least on POSIX-compliant shells like `yash`)
+- `ln -r` and `ln -n` are not POSIX; use `ln -fs` instead
+  - prefer symbolic links to hard links
+  - prefer relative links to absolute links (but not with `ln -r`)
 - `patch` only accepts one diff/patch file at a time when using `-i`; if multiple files are provided it will use the last one
 - `touch` is faster than `:>`
 - `command -v` is faster than `type`
