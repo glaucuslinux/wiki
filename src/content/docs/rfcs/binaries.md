@@ -222,10 +222,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 - chattr:     toybox (`chattr` included in `lsattr.c`)
 - e2fsck:     e2fsprogs (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
-              toybox planned for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
+              toybox planned only for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
 - lsattr:     toybox (`lsattr` included in `lsattr.c`)
 - mke2fs:     e2fsprogs (`mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`)
-              toybox planned for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
+              toybox planned only for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
 - resize2fs:  e2fsprogs
               toybox planned (see `toybox-0.8.13/www/roadmap.html`)
 - tune2fs:    e2fsprogs (`e2label` is a symlink to `tune2fs`)
@@ -272,12 +272,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Unnecessary
 - uuidd:        util-linux
 - uuidgen:      toybox
-
-
-## Old
-No differences or additional tools in glaucus in:
-- e2fsprogs (fuse2fs: additional in glaucus)
-- psmisc (identical)
 
 ## References
 - https://en.wikipedia.org/wiki/E2fsprogs
