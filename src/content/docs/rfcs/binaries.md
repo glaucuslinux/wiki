@@ -3,9 +3,16 @@ title: Binaries
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+- Below are the binaries glaucus needs listed with their provider(s)
+- We also mention the provider for binaries not currently used if we ever need them in the future for whatever reason
+- toybox: currently implemented by `toybox`
+- planned: planned by `toybox`
+- not: not planned at all by `toybox`
+
 ## coreutils
-### Required Binaries with Provider
+### Necessary
 - [:         toybox (`[` included in `test.c`)
+- arch:      toybox (`arch` included in `uname.c`)
 - base32:    toybox (`base32` included in `base64.c`)
 - base64:    toybox
 - basename:  toybox
@@ -35,6 +42,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - install:   toybox (`install` included in `cp.c`)
 - link:      toybox (prefer `ln` instead)
 - ln:        toybox
+- logname:   toybox (`logname` included in `id.c`)
 - ls:        toybox
 - md5sum:    toybox (`md5sum` included in `md5sum.c`)
 - mkdir:     toybox
@@ -87,37 +95,34 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - whoami:    toybox (`whoami` included in `id.c`)
 - yes:       toybox
 
-### Unnecessary Binaries with Provider
-* The current provider (if any) is listed in the case glaucus needs the binary in the future
-* Some of the binaries are currently implemented by `toybox`, some are planned, and some will not be implemented at all
-
-- arch:      toybox (same as `uname -m`)
-- b2sum      (see `toybox-0.8.13/www/roadmap.html`)
-- basenc     (see `toybox-0.8.13/www/roadmap.html`)
-- chcon      (see `toybox-0.8.13/www/roadmap.html`) (`selinux`)
-- csplit     (see `toybox-0.8.13/www/roadmap.html`)
-- dir        (see `toybox-0.8.13/www/roadmap.html`)
-- dircolors  (see `toybox-0.8.13/www/roadmap.html`)
+### Unnecessary
+- b2sum:     planned (see `toybox-0.8.13/www/roadmap.html`)
+- basenc:    not     (see `toybox-0.8.13/www/roadmap.html`)
+- chcon:     toybox  (android) (`selinux`)
+- csplit:    toybox  (pending)
+- dir:       not     (see `toybox-0.8.13/www/roadmap.html`)
+- dircolors: not     (see `toybox-0.8.13/www/roadmap.html`)
 - factor:    toybox
 - fmt:       toybox
-- hostid:    toybox (example)
-- join       (see `toybox-0.8.13/www/roadmap.html`)
-- logname:   toybox
-- numfmt     (see `toybox-0.8.13/www/roadmap.html`)
-- pathchk    (see `toybox-0.8.13/www/roadmap.html`)
-- pinky      (see `toybox-0.8.13/www/roadmap.html`)
-- pr         (see `toybox-0.8.13/www/roadmap.html`)
-- ptx        (see `toybox-0.8.13/www/roadmap.html`)
-- runcon:    toybox (android) (`selinux`)
-- stdbuf     (see `toybox-0.8.13/www/roadmap.html`)
-- sum        (see `toybox-0.8.13/www/roadmap.html`) (deprecated, use `cksum` instead)
-- unexpand   (see `toybox-0.8.13/www/roadmap.html`)
-- users      (see `toybox-0.8.13/www/roadmap.html`)
-- vdir       (see `toybox-0.8.13/www/roadmap.html`)
-- who:       toybox (`utmp`)
+- hostid:    toybox  (example)
+- join:      planned (see `toybox-0.8.13/www/roadmap.html`)
+- numfmt:    planned (see `toybox-0.8.13/www/roadmap.html`)
+- pathchk:   not     (see `toybox-0.8.13/www/roadmap.html`)
+- pinky:     not     (see `toybox-0.8.13/www/roadmap.html`)
+- pr:        not     (see `toybox-0.8.13/www/roadmap.html`)
+- ptx:       not     (see `toybox-0.8.13/www/roadmap.html`)
+- runcon:    toybox  (android) (`selinux`)
+- stdbuf:    not     (see `toybox-0.8.13/www/roadmap.html`)
+- sum:       not     (see `toybox-0.8.13/www/roadmap.html`) (deprecated, use `cksum` instead)
+- unexpand:  planned (see `toybox-0.8.13/www/roadmap.html`)
+- users:     not     (see `toybox-0.8.13/www/roadmap.html`)
+- vdir:      not     (see `toybox-0.8.13/www/roadmap.html`) (use `ls` instead)
+- who:       toybox  (`utmp`)
+
+---
 
 ## procps
-### Required Binaries with Provider
+### Necessary
 - free:      toybox
 - kill:      toybox
 - pgrep:     toybox (`pgrep` included in `ps.c`)
@@ -131,20 +136,85 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - vmstat:    toybox
 - watch:     toybox
 
-### Unnecessary Binaries with Provider
+### Unnecessary
 - hugetop
 - pidof:     toybox (use `pgrep` instead)
 - skill
-- slabtop    (see `toybox-0.8.13/www/roadmap.html`)
+- slabtop:   planned (see `toybox-0.8.13/www/roadmap.html`)
 - snice
-- tload      (see `toybox-0.8.13/www/roadmap.html`)
+- tload:     not (see `toybox-0.8.13/www/roadmap.html`)
 - w:         toybox (`utmp`)
 
-## psmisc
-### Required Binaries with Provider
-- killall:   toybox
+---
 
-### Unnecessary Binaries with Provider
+## psmisc
+### Necessary
+- fuser:      planned (see `toybox-0.8.13/www/roadmap.html`)
+- killall:    toybox
+- prtstat:    planned (see `toybox-0.8.13/www/roadmap.html`)
+- pstree:     planned (see `toybox-0.8.13/www/roadmap.html`)
+
+### Unnecessary
+- peekfd:     planned (see `toybox-0.8.13/www/roadmap.html`)
+- pslog:      not (see `toybox-0.8.13/www/roadmap.html`)
+- pstree.x11: not (see `toybox-0.8.13/www/roadmap.html`)
+
+---
+
+## kmod
+### Necessary
+- depmod:     not (see `toybox-0.8.13/www/roadmap.html`) (mentioned in `modprobe.c`)
+- lsmod:      toybox
+- modinfo:    toybox
+- modprobe:   toybox (pending)
+
+### Unnecessary
+- insmod:     toybox (necessary for now because `modprobe` is pending)
+- rmmod:      toybox (necessary for now because `modprobe` is pending)
+
+---
+
+## diffutils
+### Necessary
+- cmp:        toybox
+- diff:       toybox (pending)
+
+### Unnecessary
+- diff3:      planned (see `toybox-0.8.13/www/roadmap.html`)
+- sdiff:      planned (see `toybox-0.8.13/www/roadmap.html`)
+
+---
+
+## findutils
+### Necessary
+- find:       toybox
+- xargs:      toybox
+
+### Unnecessary
+- locate:     not (see `toybox-0.8.13/www/roadmap.html`)
+- updatedb:   not (see `toybox-0.8.13/www/roadmap.html`)
+
+---
+
+## patch
+### Necessary
+- patch:      toybox (does `--no-backup-if-mismatch` by default)
+
+---
+
+## sed
+### Necessary
+- sed:        toybox
+
+## grep
+### Necessary
+- grep:       toybox
+
+### Unnecessary
+- egrep:      toybox (`egrep` included in `grep.c` and automatically uses `grep -E` instead)
+- fgrep:      toybox (`fgrep` included in `grep.c` and automatically uses `grep -F` instead)
+
+---
 
 ## Old
 No differences or additional tools in glaucus in:
