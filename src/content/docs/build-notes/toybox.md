@@ -44,6 +44,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `sed`
 
 ## Does Not Replace
+- `e2fsprogs`; limited `ext2` and `ext3` support
 - `file`; limited `file` implementation
 - `fping`; limited `ping` implementation
 - `iproute2`

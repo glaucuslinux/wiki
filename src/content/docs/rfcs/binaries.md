@@ -220,6 +220,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ## e2fsprogs
 ### Necessary
+- badblocks:  e2fsprogs (`e2fsck -c` requires `badblocks`)
+              toybox not (see `toybox-0.8.13/www/roadmap.html`)
 - chattr:     toybox (`chattr` included in `lsattr.c`)
 - e2fsck:     e2fsprogs (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
               toybox planned only for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
@@ -232,8 +234,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
               toybox planned (see `toybox-0.8.13/www/roadmap.html`)
 
 ### Unnecessary
-- badblocks:    e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
 - compile_et:   e2fsprogs
                 toybox not (see `toybox-0.8.13/www/roadmap.html`)
 - debugfs:      e2fsprogs
