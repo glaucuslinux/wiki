@@ -266,12 +266,46 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
+## bc
+### Necessary
+- bc:           toybox (pending)
+
+### Unnecessary
+- dc            (use `bc` instead)
+
+---
+
+## pciutils
+### Necessary
+- lspci:        toybox (`lspci` included in `lsusb.c`)
+
+### Unnecessary
+- pcilmr
+- setpci
+- update-pciids
+
+---
+
+## usbutils
+### Necessary
+- lsusb:        toybox
+
+### Unnecessary
+- lsusb.py
+- usb-devices   (use `lsusb -t` instead)
+- usbhid-dump
+- usbreset
+
+---
+
 ## util-linux
 ### Necessary
 
 ### Unnecessary
 - uuidd:        util-linux
 - uuidgen:      toybox
+
+---
 
 ## References
 - https://en.wikipedia.org/wiki/E2fsprogs

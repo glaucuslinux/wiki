@@ -42,9 +42,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `procps-ng`; `toybox` provides `top` but not `hugetop`, `pidwait`, `slabtop` (planned) and `tload` (not planned)
 - `psmisc`; `toybox` is planning on providing `fuser`, `pstree`, `peekfd` and `prtstat` (but not `pslog` or `pstree.x11`)
 - `sed`
+- `usbutils`; `hwdata` provides the necessary `.ids` files
 
 ## Does Not Replace
-- `e2fsprogs`; limited `ext2` and `ext3` support
+- `e2fsprogs`; no `ext4` support
 - `file`; limited `file` implementation
 - `fping`; limited `ping` implementation
 - `iproute2`
