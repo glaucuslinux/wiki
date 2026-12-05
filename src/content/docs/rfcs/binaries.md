@@ -7,7 +7,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - We also mention the provider for binaries not currently used if we ever need them in the future for whatever reason
 - toybox: currently implemented by `toybox`
 - planned: planned by `toybox`
-- not: not planned at all by `toybox`
+- not: explicitly not planned at all by `toybox`
+- not mentioned: not mentioned at all in the entire `toybox` repository
 
 ## coreutils
 ### Necessary
@@ -137,11 +138,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - watch:     toybox
 
 ### Unnecessary
-- hugetop
+- hugetop:   not mentioned
 - pidof:     toybox (use `pgrep` instead)
-- skill
+- skill:     not mentioned
 - slabtop:   planned (see `toybox-0.8.13/www/roadmap.html`)
-- snice
+- snice:     not mentioned
 - tload:     not (see `toybox-0.8.13/www/roadmap.html`)
 - w:         toybox (`utmp`)
 
@@ -220,49 +221,36 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ## e2fsprogs
 ### Necessary
-- badblocks:  e2fsprogs (`e2fsck -c` requires `badblocks`)
-              toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- badblocks:  not (see `toybox-0.8.13/www/roadmap.html`)
+              `e2fsck -c` requires `badblocks`
 - chattr:     toybox (`chattr` included in `lsattr.c`)
-- e2fsck:     e2fsprogs (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
-              toybox planned only for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
+- e2fsck:     planned (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
+              `fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`
 - lsattr:     toybox (`lsattr` included in `lsattr.c`)
-- mke2fs:     e2fsprogs (`mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`)
-              toybox planned only for `ext2` and `ext3` (see `toybox-0.8.13/www/roadmap.html`)
-- resize2fs:  e2fsprogs
-              toybox planned (see `toybox-0.8.13/www/roadmap.html`)
-- tune2fs:    e2fsprogs (`e2label` is a symlink to `tune2fs`)
-              toybox planned (see `toybox-0.8.13/www/roadmap.html`)
+- mke2fs:     planned (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
+              `mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`
+- resize2fs:  planned (see `toybox-0.8.13/www/roadmap.html`)
+- tune2fs:    planned (see `toybox-0.8.13/www/roadmap.html`)
+              `e2label` is a symlink to `tune2fs`
 
 ### Unnecessary
-- compile_et:   e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- debugfs:      e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- dumpe2fs:     e2fsprogs (`e2mmpstatus` is a symlink to `tune2fs`)
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e2freefrag:   e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e2image:      e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e2scrub:      e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e2scrub_all:  e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e2undo:       e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e4crypt:      e2fsprgs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- e4defrag:     e2fsprgs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- filefrag:     e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- fuse2fs:      e2fsprogs
-- logsave:      e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- mk_cmds:      e2fsprogs
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
-- mklost+found: e2fsprogs (`mke2fs` creates `/lost+found` automatically at format time, and `e2fsck` also creates it if missing)
-                toybox not (see `toybox-0.8.13/www/roadmap.html`)
+- compile_et:   not (see `toybox-0.8.13/www/roadmap.html`)
+- debugfs:      not (see `toybox-0.8.13/www/roadmap.html`)
+- dumpe2fs:     not (see `toybox-0.8.13/www/roadmap.html`)
+                `e2mmpstatus` is a symlink to `tune2fs`
+- e2freefrag:   not (see `toybox-0.8.13/www/roadmap.html`)
+- e2image:      not (see `toybox-0.8.13/www/roadmap.html`)
+- e2scrub:      not (see `toybox-0.8.13/www/roadmap.html`)
+- e2scrub_all:  not (see `toybox-0.8.13/www/roadmap.html`)
+- e2undo:       not (see `toybox-0.8.13/www/roadmap.html`)
+- e4crypt:      not (see `toybox-0.8.13/www/roadmap.html`)
+- e4defrag:     not (see `toybox-0.8.13/www/roadmap.html`)
+- filefrag:     not (see `toybox-0.8.13/www/roadmap.html`)
+- fuse2fs:      not mentioned
+- logsave:      not (see `toybox-0.8.13/www/roadmap.html`)
+- mk_cmds:      not (see `toybox-0.8.13/www/roadmap.html`)
+- mklost+found: not (see `toybox-0.8.13/www/roadmap.html`)
+                `mke2fs` creates `/lost+found` automatically at format time, and `e2fsck` also creates it if missing
 
 ---
 
@@ -271,7 +259,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - bc:           toybox (pending)
 
 ### Unnecessary
-- dc            (use `bc` instead)
+- dc:           not mentioned (use `bc` instead)
 
 ---
 
@@ -280,9 +268,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lspci:        toybox (`lspci` included in `lsusb.c`)
 
 ### Unnecessary
-- pcilmr
-- setpci
-- update-pciids
+- pcilmr: not mentioned
+- setpci: not mentioned
+- update-pciids: not mentioned
 
 ---
 
@@ -291,10 +279,53 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lsusb:        toybox
 
 ### Unnecessary
-- lsusb.py
-- usb-devices   (use `lsusb -t` instead)
-- usbhid-dump
-- usbreset
+- lsusb.py:     not mentioned
+- usb-devices:  not mentioned (use `lsusb -t` instead)
+- usbhid-dump:  not mentioned
+- usbreset:     not mentioned
+
+---
+
+## shadow
+### Necessary
+- chsh:         toybox (pending)
+- gpasswd:      not (see `toybox-0.8.13/www/roadmap.html`)
+- groupadd:     toybox (pending)
+- groupdel:     toybox (pending)
+- groupmod:     planned (see `toybox-0.8.13/www/roadmap.html`)
+- groups:       toybox (`groups` included in `id.c`) (same as `id -Gn`) (`id` and `groups` were removed from `shadow` in `4.17.0`)
+- login:        toybox
+- newgrp:       not (see `toybox-0.8.13/www/roadmap.html`) (`sg` is a symlink to `newgrp`)
+- nologin:      toybox (see `toybox-0.8.13/www/news.html`) (the `roadmap.html` has not been updated yet)
+- passwd:       toybox
+- su:           toybox
+- useradd:      toybox (pending)
+- userdel:      toybox (pending)
+- usermod:      planned (see `toybox-0.8.13/www/roadmap.html`)
+
+### Unnecessary
+- chage:        not (see `toybox-0.8.13/www/roadmap.html`)
+- chfn:         planned (see `toybox-0.8.13/www/roadmap.html`)
+- chgpasswd:    not (see `toybox-0.8.13/www/roadmap.html`)
+- chpasswd:     planned (see `toybox-0.8.13/www/roadmap.html`) (may be needed to set passwords automatically when installing)
+- dpasswd:      not mentioned (`dpasswd` was removed from `shadow` in `4.0.4`)
+- expiry:       not (see `toybox-0.8.13/www/roadmap.html`) (`expiry` was removed from `shadow` in `4.20.0`)
+- faillog:      not (see `toybox-0.8.13/www/roadmap.html`)
+- getsubids:    not mentioned (to be used with `newgidmap` and `newuidmap`, requires `nss`)
+- groupmems:    not (see `toybox-0.8.13/www/roadmap.html`) (`groupmems` was removed from `shadow` in `4.20.0`)
+- grpck:        not (see `toybox-0.8.13/www/roadmap.html`)
+- grpconv:      not (see `toybox-0.8.13/www/roadmap.html`)
+- grpunconv:    not (see `toybox-0.8.13/www/roadmap.html`)
+- lastlog:      planned (see `toybox-0.8.13/www/roadmap.html`)
+- logoutd:      not (see `toybox-0.8.13/www/roadmap.html`) (`logoutd` was removed from `shadow` in `4.20.0`)
+- mkpasswd:     toybox (`mkpasswd` was removed from `shadow` in `4.0.10` but is still provided by `whois` project)
+- newgidmap:    planned (see `toybox-0.8.13/www/roadmap.html`) (useful for rootless containers, requires `nss`)
+- newuidmap:    planned (see `toybox-0.8.13/www/roadmap.html`) (useful for rootless containers, requires `nss`)
+- newusers:     planned (see `toybox-0.8.13/www/roadmap.html`)
+- pwck:         not (see `toybox-0.8.13/www/roadmap.html`)
+- pwconv:       not (see `toybox-0.8.13/www/roadmap.html`)
+- pwunconv:     not (see `toybox-0.8.13/www/roadmap.html`)
+- vipw:         not (see `toybox-0.8.13/www/roadmap.html`) (`vigr` is a symlink to `vipw`)
 
 ---
 
