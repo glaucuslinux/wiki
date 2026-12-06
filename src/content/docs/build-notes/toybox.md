@@ -3,7 +3,9 @@ title: toybox
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Prepare
 - Depends on `linux-headers`
+
 - `toybox`'s `cpio` defaults to `newc`, and is as fast as `bsdcpio`
   - `-H newc` causes a kernel panic
   - not using `-H newc` causes cpio magic coruption instead (does not panic though)
@@ -36,12 +38,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
   - `toybox`'s `find` is approximately two times slower
   - `find -delete` is not POSIX but `toybox find` supports it still
 - `grep`; toybox's `grep` is at least 10 times slower
+- `gzip`
 - `libarchive`'s `bsdcpio`
 - `patch`; `toybox`'s `patch` already does `--no-backup-if-mismatch` by default
 - `pciutils`; `hwdata` provides the necessary `.ids` files
 - `procps-ng`; `toybox` provides `top` but not `hugetop`, `pidwait`, `slabtop` (planned) and `tload` (not planned)
 - `psmisc`; `toybox` is planning on providing `fuser`, `pstree`, `peekfd` and `prtstat` (but not `pslog` or `pstree.x11`)
 - `sed`
+- `shadow`; no `usermod`, no `gpasswd`, buggy `useradd` and `userdel`?, use `groupadd` and `groupdel` to add/remove existing users to existing groups
 - `usbutils`; `hwdata` provides the necessary `.ids` files
 
 ## Does Not Replace
@@ -49,35 +53,15 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `file`; limited `file` implementation
 - `fping`; limited `ping` implementation
 - `iproute2`
-- `kbd`; busybox has better implementations
+- `kbd`; busybox has `loadkmap` which "works" with the older `bkeymaps` (`kbd`'s predecessor)
 - `less`; limited implementation
 - `mandoc`; limited `man` implementation
 - `neatvi`; limited `vi` implementation
 - `sdhcp`
-- `shadow`
 - `util-linux`:
   - limited implementations like `swapon`
   - `toybox mount` does `--bind` by default and auto detects `loop`
 - `wget2`; limited `wget` implementation
-
-## Additional binaries in `coreutils`
-1. `b2sum`
-2. `basenc`
-3. `chcon` (for SELinux)
-4. `csplit`
-5. `dir`
-6. `dircolors` (provided by `ls`)
-7. `join`
-8. `numfmt`
-9. `pathchk`
-10. `pinky`
-11. `pr`
-12. `ptx`
-13. `stdbuf`
-14. `sum`
-15. `unexpand`
-16. `users` (provided by `shadow`)
-17. `vdir`
 
 ## Shell Builtins
 - `.` (POSIX) (bash, dash, oksh, yash)

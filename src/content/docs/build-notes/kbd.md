@@ -33,12 +33,13 @@ USE_BZIP2_TRUE=''
 - Prefer default `datarootdir` and `datadir` (which is `/usr/share`) to `/usr/share/kbd`
 
 ## Package
+- glaucus only provides `loadkeys` and `setfont`; the rest of the tools are removed
 - Do not create a `/usr/bin/open -> openvt` symlink as `open` is ambiguous nowadays
-- Remove `loadunimap` and `mapscrn` as they are obsolete and their functionality is now part of `setfont` 
+- Remove `loadunimap` and `mapscrn` as they are obsolete and their functionality is now part of `setfont`
 - Remove `getkeycodes` and rely on `showkey` and `evdev` instead
 - Remove `psf*` as fonts are already pre-built (no need to modify font tables at runtime)
-- Remove `resizecons`
-- Keep `unicode_start` and `unicode_stop` as they are small wrappers around `kbd_mode` and `setfont` 
+- Remove `resizecons` as we have `fb` and `kms` nowadays
+- Remove `unicode_start` and `unicode_stop` as they are small wrappers around `kbd_mode` and `setfont`
 
 ## Other
 - Alpine's initramfs uses `busybox`'s `loadkmap` which only parses binary keymaps `.bmap`
