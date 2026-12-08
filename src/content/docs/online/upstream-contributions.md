@@ -319,6 +319,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Pull Request #182: [Convert scripts (aside from the ones used for testing) to POSIX sh](https://github.com/landley/toybox/pull/182#issuecomment-1546415805)
 - Pull Request #345: [Fix typos](https://github.com/landley/toybox/pull/345)
 - Pull Request #524: [Add `hwdata` path to `lsusb`/`lspci`](https://github.com/landley/toybox/pull/524)
+- Pull Request #617: [Fix `truncate` command name in `nbd-client` test file](https://github.com/landley/toybox/pull/617)
 
 ## ugrep
 - Issue #134: [Using `ugrep -w` differs from `grep -w`](https://github.com/Genivia/ugrep/issues/134)

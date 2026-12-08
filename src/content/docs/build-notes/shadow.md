@@ -44,7 +44,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 
 ## Common Binaries
-Comparison of different implementations of the same tools by shadow and util-linux:
+Comparison of different implementations of the same tools by `shadow` and `util-linux`:
 
 - Prefer `shadow`'s `chfn`: util-linux version requires PAM
 - Prefer `shadow`'s `chsh`: util-linux version requires PAM

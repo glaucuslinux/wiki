@@ -32,6 +32,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `bc`
   - toybox's `bc` is at least 20 times slower for larger numbers despite being based on gavin's implementation
   - toybox also does not provide `dc`
+- `bzip2`
 - `coreutils`
 - `diffutils`
 - `findutils`
@@ -47,6 +48,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `sed`
 - `shadow`; no `usermod`, no `gpasswd`, buggy `useradd` and `userdel`?, use `groupadd` and `groupdel` to add/remove existing users to existing groups
 - `usbutils`; `hwdata` provides the necessary `.ids` files
+- `which`
 
 ## Does Not Replace
 - `e2fsprogs`; no `ext4` support
