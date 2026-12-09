@@ -317,11 +317,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - grpck:        not           (see `toybox-0.8.13/www/roadmap.html`)
 - grpconv:      not           (see `toybox-0.8.13/www/roadmap.html`)
 - grpunconv:    not           (see `toybox-0.8.13/www/roadmap.html`)
-- lastlog:      planned       (see `toybox-0.8.13/www/roadmap.html`)
+- lastlog:      planned       (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
 - logoutd:      not           (see `toybox-0.8.13/www/roadmap.html`) (`logoutd` was removed from `shadow` in `4.20.0`)
 - mkpasswd:     toybox        (`mkpasswd` was removed from `shadow` in `4.0.10` but is still provided by `whois` project)
-- newgidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (useful for rootless containers, requires `nss`)
-- newuidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (useful for rootless containers, requires `nss`)
+- newgidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (for rootless containers, requires `nss`)
+- newuidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (for rootless containers, requires `nss`)
 - newusers:     planned       (see `toybox-0.8.13/www/roadmap.html`)
 - pwck:         not           (see `toybox-0.8.13/www/roadmap.html`)
 - pwconv:       not           (see `toybox-0.8.13/www/roadmap.html`)
@@ -440,7 +440,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## util-linux
 ### Necessary
 - agetty:          not           (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `getty` instead)
+                                 (use `getty` instead) (`utmp`)
 - blkdiscard:      toybox
 - blkid:           toybox
 - blockdev:        toybox
@@ -449,6 +449,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 *- chsh:            pending
 - dmesg:           toybox
 - eject:           toybox
+- fallocate:       toybox
 *- fdisk:           pending
 - findmnt:         planned       (see `toybox-0.8.13/www/roadmap.html`)
 *- fsck:            pending
@@ -459,6 +460,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lsblk:           planned       (see `toybox-0.8.13/www/roadmap.html`)
 - mkswap:          toybox
 - mount:           toybox
+- mountpoint:      toybox
 - nologin:         toybox        (see `toybox-0.8.13/www/news.html`) (the `roadmap.html` has not been updated yet)
 - rfkill:          toybox        (see `toybox-0.8.13/www/news.html`) (the `roadmap.html` has not been updated yet)
 - sfdisk
@@ -479,16 +481,41 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - chfn:            planned       (see `toybox-0.8.13/www/roadmap.html`)
 - chmem:           not           (see `toybox-0.8.13/www/roadmap.html`)
 - choom:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- clock:           not mentioned (use `hwclock` instead)
+- col:             not           (see `toybox-0.8.13/www/roadmap.html`)
+- colcrt:          not           (see `toybox-0.8.13/www/roadmap.html`)
+- colrm:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- column:          not           (see `toybox-0.8.13/www/roadmap.html`)
+- copyfilerange:   not mentioned (see `toybox-0.8.13/lib/portability.c`)
+                                 (`toybox` checks for `__NR_copy_file_range` which `musl` supports and uses this optimization internally)
 - coresched:       not mentioned
+- ctrlaltdel:      not           (see `toybox-0.8.13/www/roadmap.html`)
 - delpart:         not           (see `toybox-0.8.13/www/roadmap.html`)
                                  (use `partprobe` or `blockdev --rereadpt` instead)
 - enosys:          not mentioned
 - exch:            not mentioned
+- fadvise:         not mentioned
+- fdformat:        not           (see `toybox-0.8.13/www/roadmap.html`)
+- fincore:         not           (see `toybox-0.8.13/www/roadmap.html`)
 - fsck.cramfs:     not           (see `toybox-0.8.13/www/roadmap.html`)
 - fsck.minix:      not           (see `toybox-0.8.13/www/roadmap.html`)
-- last:            pending
-- lastb:           not           (see `toybox-0.8.13/www/roadmap.html`)
-- lastlog2:        not mentioned
+- getino:          not mentioned
+- ipcmk:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- ipcrm:           pending
+- ipcs:            pending
+- last:            pending       (`utmp`)
+- lastb:           not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
+- lastlog2:        not mentioned (`utmp`)
+- logger:          toybox
+- lsclocks:        not mentioned
+- lscpu:           planned       (see `toybox-0.8.13/www/roadmap.html`)
+- lsfd:            not mentioned (toybox provides the older `lsof` instead)
+- lsipc:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- lsirq:           not mentioned
+- lslocks:         not           (see `toybox-0.8.13/www/roadmap.html`)
+- lslogins:        not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
+- lsmem:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- lsns:            planned       (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.bfs:        not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.cramfs:     not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.minix:      not           (see `toybox-0.8.13/www/roadmap.html`)
@@ -502,9 +529,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
                                  (`linux32` is done and `linux64` is planned)
                                  (`i386`, `uname26` and `x86_64` are not planned)
 - sulogin:         pending
+- tunelp:          not mentioned
+- utmpdump:        not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
 - uuidd:           util-linux
 - uuidgen:         toybox
 - vipw:            not           (see `toybox-0.8.13/www/roadmap.html`) (`vigr` is a symlink to `vipw`)
+- wall:            not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
+- write:           not mentioned
 
 ---
 
