@@ -445,11 +445,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - blkid:           toybox
 - blockdev:        toybox
 - cal:             toybox
+- chrt:            toybox
 *- chsh:            pending
 - dmesg:           toybox
+- eject:           toybox
 *- fdisk:           pending
 - findmnt:         planned       (see `toybox-0.8.13/www/roadmap.html`)
-*- fsck:            pending       (see `toybox-0.8.13/www/roadmap.html`)
+*- fsck:            pending
 - getty:           toybox
 - kill:            toybox
 - login:           toybox
@@ -473,8 +475,20 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - bits:            not           (see `toybox-0.8.13/www/roadmap.html`)
 - blkpr:           not mentioned
 - blkzone:         not           (see `toybox-0.8.13/www/roadmap.html`)
+- chcpu:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- chfn:            planned       (see `toybox-0.8.13/www/roadmap.html`)
+- chmem:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- choom:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- coresched:       not mentioned
 - delpart:         not           (see `toybox-0.8.13/www/roadmap.html`)
                                  (use `partprobe` or `blockdev --rereadpt` instead)
+- enosys:          not mentioned
+- exch:            not mentioned
+- fsck.cramfs:     not           (see `toybox-0.8.13/www/roadmap.html`)
+- fsck.minix:      not           (see `toybox-0.8.13/www/roadmap.html`)
+- last:            pending
+- lastb:           not           (see `toybox-0.8.13/www/roadmap.html`)
+- lastlog2:        not mentioned
 - mkfs.bfs:        not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.cramfs:     not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.minix:      not           (see `toybox-0.8.13/www/roadmap.html`)
