@@ -33,7 +33,7 @@ USE_BZIP2_TRUE=''
 - Prefer default `datarootdir` and `datadir` (which is `/usr/share`) to `/usr/share/kbd`
 
 ## Package
-- glaucus only provides `loadkeys` and `setfont`; the rest of the tools are removed
+- glaucus only provides `loadkeys` and `setfont`; the rest of the tools are removed (equivalent functionality to be provided by a `wayland` compositor and tools)
 - Do not create a `/usr/bin/open -> openvt` symlink as `open` is ambiguous nowadays
 - Remove `loadunimap` and `mapscrn` as they are obsolete and their functionality is now part of `setfont`
 - Remove `getkeycodes` and rely on `showkey` and `evdev` instead
