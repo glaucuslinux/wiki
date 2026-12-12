@@ -10,6 +10,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - planned: planned but not implemented by `toybox` yet
 - not: not planned by `toybox`
 - not mentioned: not mentioned at all by `toybox` (`grep` returned nothing)
+- `#` prefix: may become necessary
 
 ## coreutils
 ### Necessary
@@ -43,7 +44,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - head:      toybox
 - id:        toybox
 - install:   toybox  (`install` included in `cp.c`)
-- link:      toybox  (prefer `ln` instead)
 - ln:        toybox
 - logname:   toybox  (`logname` included in `id.c`)
 - ls:        toybox
@@ -92,7 +92,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - tty:       toybox
 - uname:     toybox
 - uniq:      toybox
-- unlink:    toybox  (prefer `ln` and `rm` instead)
 - wc:        toybox
 - whoami:    toybox  (`whoami` included in `id.c`)
 - yes:       toybox
@@ -103,13 +102,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - b2sum:     planned (see `toybox-0.8.13/www/roadmap.html`)
 - basenc:    not     (see `toybox-0.8.13/www/roadmap.html`)
 - chcon:     toybox  (android) (`selinux`)
-- csplit:    pending
+#- csplit:    pending
 - dir:       not     (see `toybox-0.8.13/www/roadmap.html`)
 - dircolors: not     (see `toybox-0.8.13/www/roadmap.html`)
 - factor:    toybox
-- fmt:       toybox
-- hostid:    toybox  (example)
+#- fmt:       toybox
+#- hostid:    toybox  (example)
 - join:      planned (see `toybox-0.8.13/www/roadmap.html`)
+- link:      toybox  (use `ln` instead)
 - numfmt:    planned (see `toybox-0.8.13/www/roadmap.html`)
 - pathchk:   not     (see `toybox-0.8.13/www/roadmap.html`)
 - pinky:     not     (see `toybox-0.8.13/www/roadmap.html`)
@@ -120,6 +120,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - stdbuf:    not     (see `toybox-0.8.13/www/roadmap.html`)
 - sum:       not     (see `toybox-0.8.13/www/roadmap.html`) (deprecated, use `cksum` instead)
 - unexpand:  planned (see `toybox-0.8.13/www/roadmap.html`)
+- unlink:    toybox  (use `ln` and `rm` instead)
 - users:     not     (see `toybox-0.8.13/www/roadmap.html`)
 - vdir:      not     (see `toybox-0.8.13/www/roadmap.html`) (use `ls` instead)
 - who:       toybox  (`utmp`)
@@ -133,10 +134,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - free:      toybox
 - kill:      toybox
 - pgrep:     toybox        (`pgrep` included in `ps.c`)
+- pidof:     toybox        (provide `pidof` but use `pgrep` instead)
 - pkill:     toybox        (`pkill` included in `ps.c`)
 - pmap:      toybox
 - ps:        toybox
-- pwdx:      toybox
 - sysctl:    toybox
 - top:       toybox        (`top` included in `ps.c`)
 - uptime:    toybox
@@ -147,7 +148,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Unnecessary
 ```
 - hugetop:   not mentioned
-- pidof:     toybox        (use `pgrep` instead)
+- pwdx:      toybox
 - skill:     not mentioned
 - slabtop:   planned       (see `toybox-0.8.13/www/roadmap.html`)
 - snice:     not mentioned
@@ -255,8 +256,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## e2fsprogs
 ### Necessary
 ```
-- badblocks:  not     (see `toybox-0.8.13/www/roadmap.html`)
-                      (`e2fsck -c` requires `badblocks`)
+- badblocks:  not     (see `toybox-0.8.13/www/roadmap.html`) (`e2fsck -c` requires `badblocks`)
 - chattr:     toybox  (`chattr` included in `lsattr.c`)
 *- e2fsck:     planned (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
                       (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
@@ -264,16 +264,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 *- mke2fs:     planned (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
                       (`mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`)
 *- resize2fs:  planned (see `toybox-0.8.13/www/roadmap.html`)
-*- tune2fs:    planned (see `toybox-0.8.13/www/roadmap.html`)
-                      (`e2label` is a symlink to `tune2fs`)
+*- tune2fs:    planned (see `toybox-0.8.13/www/roadmap.html`) (`e2label` is a symlink to `tune2fs`)
 ```
 
 ### Unnecessary
 ```
 - compile_et:   not   (see `toybox-0.8.13/www/roadmap.html`)
 - debugfs:      not   (see `toybox-0.8.13/www/roadmap.html`)
-- dumpe2fs:     not   (see `toybox-0.8.13/www/roadmap.html`)
-                      (`e2mmpstatus` is a symlink to `tune2fs`)
+- dumpe2fs:     not   (see `toybox-0.8.13/www/roadmap.html`) (`e2mmpstatus` is a symlink to `tune2fs`)
 - e2freefrag:   not   (see `toybox-0.8.13/www/roadmap.html`)
 - e2image:      not   (see `toybox-0.8.13/www/roadmap.html`)
 - e2scrub:      not   (see `toybox-0.8.13/www/roadmap.html`)
@@ -346,7 +344,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - groups:       toybox        (`groups` included in `id.c`) (same as `id -Gn`) (`id` and `groups` were removed from `shadow` in `4.17.0`)
 - login:        toybox
 - newgrp:       not           (see `toybox-0.8.13/www/roadmap.html`) (`sg` is a symlink to `newgrp`)
-- nologin:      toybox        (see `toybox-0.8.13/www/news.html`) (the `roadmap.html` has not been updated yet)
+- nologin:      toybox        (see `toybox-0.8.13/www/news.html`) (`toybox-0.8.13/www/roadmap.html` has not been updated yet)
 - passwd:       toybox        (do not enable `PASSWD_SAD` as it adds code for no major benefits)
 - su:           toybox
 *- useradd:      pending
@@ -371,8 +369,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lastlog:      planned       (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
 - logoutd:      not           (see `toybox-0.8.13/www/roadmap.html`) (`logoutd` was removed from `shadow` in `4.20.0`)
 - mkpasswd:     toybox        (`mkpasswd` was removed from `shadow` in `4.0.10` but is still provided by `whois` project)
-- newgidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (for rootless containers, requires `nss`)
-- newuidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (for rootless containers, requires `nss`)
+- newgidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (for containers, requires `nss`)
+- newuidmap:    planned       (see `toybox-0.8.13/www/roadmap.html`) (for containers, requires `nss`)
 - newusers:     planned       (see `toybox-0.8.13/www/roadmap.html`)
 - pwck:         not           (see `toybox-0.8.13/www/roadmap.html`)
 - pwconv:       not           (see `toybox-0.8.13/www/roadmap.html`)
@@ -407,8 +405,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - mapscrn:         not mentioned
 - mk_modmap:       not mentioned
 - outpsfheader:    not mentioned
-- psfxtable:       not mentioned
-                                 (`psfaddtable`, `psfgettable` and `psfstriptable` are symlinks to `psfxtable`)
+- psfxtable:       not mentioned (`psfaddtable`, `psfgettable` and `psfstriptable` are symlinks to `psfxtable`)
 - resizecons:      not mentioned
 - screendump:      not mentioned
 - setkeycodes:     not mentioned
@@ -418,15 +415,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - setpalette:      not mentioned
 - setvesablank:    not mentioned
 - setvtrgb:        not mentioned
-- showconsolefont: not mentioned
-                                 (previously known as `showfont`)
+- showconsolefont: not mentioned (previously known as `showfont`)
 - showkey:         not mentioned
 - spawn_console:   not mentioned
 - spawn_login:     not mentioned
 - unicode_start:   not mentioned
 - unicode_stop:    not mentioned
-- vlock:           not mentioned
-                                 (requires pam)
+- vlock:           not mentioned (requires pam)
 ```
 
 ---
@@ -512,8 +507,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## util-linux
 ### Necessary
 ```
-- agetty:          not           (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `getty` instead) (`utmp`)
+- agetty:          not           (see `toybox-0.8.13/www/roadmap.html`) (use `getty` instead) (`utmp`)
 - blkdiscard:      toybox
 - blkid:           toybox
 - blockdev:        toybox
@@ -542,10 +536,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - mount:           toybox
 - mountpoint:      toybox
 - newgrp:          not           (see `toybox-0.8.13/www/roadmap.html`) (`sg` is a symlink to `newgrp`)
-- nologin:         toybox        (see `toybox-0.8.13/www/news.html`) (the `roadmap.html` has not been updated yet)
+- nologin:         toybox        (see `toybox-0.8.13/www/news.html`) (`toybox-0.8.13/www/roadmap.html` has not been updated yet)
 - prlimit:         toybox        (`prlimit` included in `ulimit.c`)
 - renice:          toybox
-- rfkill:          toybox        (see `toybox-0.8.13/www/news.html`) (the `roadmap.html` has not been updated yet)
+- rfkill:          toybox        (see `toybox-0.8.13/www/news.html`) (`toybox-0.8.13/www/roadmap.html` has not been updated yet)
 - setsid:          toybox
 - sfdisk
 - su:              toybox
@@ -559,8 +553,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ### Unnecessary
 ```
-- addpart:         planned       (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `partprobe` or `blockdev --rereadpt` instead)
+- addpart:         planned       (see `toybox-0.8.13/www/roadmap.html`) (use `partprobe` or `blockdev --rereadpt` instead)
 - bits:            not           (see `toybox-0.8.13/www/roadmap.html`)
 - blkpr:           not mentioned
 - blkzone:         not           (see `toybox-0.8.13/www/roadmap.html`)
@@ -578,15 +571,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
                                  (`toybox` checks for `__NR_copy_file_range` which `musl` supports and uses this optimization internally)
 - coresched:       not mentioned
 - ctrlaltdel:      not           (see `toybox-0.8.13/www/roadmap.html`)
-- delpart:         not           (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `partprobe` or `blockdev --rereadpt` instead)
+- delpart:         not           (see `toybox-0.8.13/www/roadmap.html`) (use `partprobe` or `blockdev --rereadpt` instead)
 - enosys:          not mentioned
 - exch:            not mentioned
 - fadvise:         not mentioned
 - fdformat:        not           (see `toybox-0.8.13/www/roadmap.html`)
 - fincore:         not           (see `toybox-0.8.13/www/roadmap.html`)
-- findfs:          planned       (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `blkid` instead)
+- findfs:          planned       (see `toybox-0.8.13/www/roadmap.html`) (use `blkid` instead)
 - fsck.cramfs:     not           (see `toybox-0.8.13/www/roadmap.html`)
 - fsck.minix:      not           (see `toybox-0.8.13/www/roadmap.html`)
 - fsfreeze:        toybox
@@ -599,12 +590,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - irqtop:          not mentioned
 - isosize:         not           (see `toybox-0.8.13/www/roadmap.html`)
 - last:            pending       (`utmp`)
-- lastb:           not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
+- lastb:           not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`) (`lastb` is a symlink to `last`)
 - lastlog2:        not mentioned (`utmp`)
 - ldattach:        not           (see `toybox-0.8.13/www/roadmap.html`)
 - logger:          toybox
-- look:            not           (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `grep '^pattern'` instead)
+- look:            not           (see `toybox-0.8.13/www/roadmap.html`) (use `grep '^pattern'` instead)
 - lsclocks:        not mentioned
 - lscpu:           planned       (see `toybox-0.8.13/www/roadmap.html`)
 - lsfd:            not mentioned (toybox provides the older `lsof` instead)
@@ -615,19 +605,21 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lsmem:           not           (see `toybox-0.8.13/www/roadmap.html`)
 - lsns:            planned       (see `toybox-0.8.13/www/roadmap.html`)
 - mesg:            not           (see `toybox-0.8.13/www/roadmap.html`)
+- mkfs:            not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.bfs:        not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.cramfs:     not           (see `toybox-0.8.13/www/roadmap.html`)
 - mkfs.minix:      not           (see `toybox-0.8.13/www/roadmap.html`)
-- mkfs:            not           (see `toybox-0.8.13/www/roadmap.html`)
 - namei:           not           (see `toybox-0.8.13/www/roadmap.html`)
-- partx:           not           (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `partprobe` or `blockdev --rereadpt` instead)
+- nsenter:         toybox
+- partx:           not           (see `toybox-0.8.13/www/roadmap.html`) (use `partprobe` or `blockdev --rereadpt` instead)
 - pg:              not mentioned
 - pipesz:          not mentioned
 - pivot_root:      toybox        (use `switch_root` instead)
-- resizepart:      not           (see `toybox-0.8.13/www/roadmap.html`)
-                                 (use `partprobe` or `blockdev --rereadpt` instead)
+- readprofile:     not           (see `toybox-0.8.13/www/roadmap.html`)
+- rename:          not mentioned (use `mv` instead) (`toybox-0.8.13/www/roadmap.html` has not been updated yet)
+- resizepart:      not           (see `toybox-0.8.13/www/roadmap.html`) (use `partprobe` or `blockdev --rereadpt` instead)
 - rev:             toybox        (use `switch_root` instead)
+- rtcwake:         toybox
 - runuser:         not mentioned (use `su` instead)
 - script:          not           (see `toybox-0.8.13/www/roadmap.html`)
 - scriptlive:      not mentioned
@@ -639,15 +631,22 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - setpriv:         not mentioned
 - setterm:         not           (see `toybox-0.8.13/www/roadmap.html`)
 - sulogin:         pending
+- swaplabel:       not           (see `toybox-0.8.13/www/roadmap.html`)
 - tunelp:          not mentioned
+- uclampset:       toybox
 - ul:              not           (see `toybox-0.8.13/www/roadmap.html`)
+- unshare:         toybox        (`unshare` included in `nsenter.c`)
 - utmpdump:        not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
 - uuidd:           not           (see `toybox-0.8.13/www/roadmap.html`)
 - uuidparse:       not           (see `toybox-0.8.13/www/roadmap.html`)
 - vipw:            not           (see `toybox-0.8.13/www/roadmap.html`) (`vigr` is a symlink to `vipw`)
+- waitpid:         not           (see `toybox-0.8.13/www/roadmap.html`)
 - wall:            not           (see `toybox-0.8.13/www/roadmap.html`) (`utmp`)
+- wdctl:           not           (see `toybox-0.8.13/www/roadmap.html`)
 - whereis:         not           (see `toybox-0.8.13/www/roadmap.html`) (use `command -v` instead)
+- wipefs:          not           (see `toybox-0.8.13/www/roadmap.html`) (use `dd` instead)
 - write:           not mentioned
+- zramctl:         not           (see `toybox-0.8.13/www/roadmap.html`)
 ```
 
 ---
