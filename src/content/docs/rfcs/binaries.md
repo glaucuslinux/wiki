@@ -320,7 +320,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - spawn_login:     not mentioned
 - unicode_start:   not mentioned
 - unicode_stop:    not mentioned
-- vlock:           not mentioned (requires pam)
+- vlock:           not mentioned (requires `pam`)
 ```
 
 ---
@@ -338,6 +338,22 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - insmod:   toybox  (necessary for now because `modprobe` is pending)
 - rmmod:    toybox  (necessary for now because `modprobe` is pending)
+```
+
+---
+
+## libarchive
+- glaucus only uses `cpio` from `toybox`
+### Necessary
+```
+! bsdtar:   toybox        (toybox provides `tar` but use `bsdtar` instead)
+! bsdunzip: planned       (see `status.html` as `tests/unzip.test` are for hosts with `libziparchive` like Android)
+```
+
+### Unnecessary
+```
+- bsdcat:   not mentioned (use `zcat` or `bzcat` instead)
+- bsdcpio:  toybox        (use `cpio` instead)
 ```
 
 ---
@@ -506,10 +522,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
 ## util-linux (toybox for the binaries)
+- `toybox` provides the binaries while `util-linux` provides the headers and libraries
 ### Necessary
 ```
 * agetty:        not           (use `getty` instead) (`utmp`)
-- blkdiscard:    toybox
 - blkid:         toybox
 - blockdev:      toybox
 - cal:           toybox
@@ -529,6 +545,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - ionice:        toybox
 - iorenice:      toybox        (`iorenice` included in `ionice.c`)
 - kill:          toybox
+- logger:        toybox
 - login:         toybox
 - losetup:       toybox
 * lsblk:         planned
@@ -537,11 +554,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - mount:         toybox
 - mountpoint:    toybox
 - nologin:       toybox        (see `news.html` as `roadmap.html` has not been updated yet)
+- pivot_root:    toybox        (provide `pivot_root` but use `switch_root` instead)
 - prlimit:       toybox        (`prlimit` included in `ulimit.c`)
 - renice:        toybox
 - rfkill:        toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - setsid:        toybox
-* sfdisk:        not           (use `getty` instead) (`utmp`)
+* sfdisk:        not           (may be needed when installing)
 - su:            toybox
 - swapoff:       toybox
 - swapon:        toybox
@@ -555,6 +573,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - addpart:       planned       (use `partprobe` or `blockdev --rereadpt` instead)
 - bits:          not
+- blkdiscard:    toybox        (necessary for now because `fstrim` is planned)
 - blkpr:         not mentioned
 - blkzone:       not
 - cfdisk:        not
@@ -593,7 +612,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lastb:         not           (`utmp`) (`lastb` is a symlink to `last`)
 - lastlog2:      not mentioned (`utmp`)
 - ldattach:      not
-- logger:        toybox
 - look:          not           (use `grep '^pattern'` instead)
 - lsclocks:      not mentioned
 - lscpu:         planned
@@ -615,11 +633,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - partx:         not           (use `partprobe` or `blockdev --rereadpt` instead)
 - pg:            not mentioned
 - pipesz:        not mentioned
-- pivot_root:    toybox        (use `switch_root` instead)
 - readprofile:   not
 - rename:        not mentioned (use `mv` instead as `roadmap.html` has not been updated yet)
 - resizepart:    not           (use `partprobe` or `blockdev --rereadpt` instead)
-- rev:           toybox        (use `switch_root` instead)
+- rev:           toybox
 - rtcwake:       toybox
 - runuser:       not mentioned (use `su` instead)
 - script:        not
@@ -655,6 +672,39 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 - which: toybox (use `command -v` instead and keep `which` for some broken build scripts)
+```
+
+---
+
+## xz
+### Necessary
+```
+! unxz:     planned       (symlink to `xz`)
+! xz:       not mentioned
+! xzcat:    pending       (symlink to `xz`)
+```
+### Unnecessary
+```
+- lzcat:    planned       (symlink to `xz`)
+- lzcmp:    planned       (symlink to `xzdiff`)
+- lzdiff:   planned       (symlink to `xzdiff`)
+- lzegrep:  planned       (symlink to `xzgrep`)
+- lzfgrep:  planned       (symlink to `xzgrep`)
+- lzgrep:   planned       (symlink to `xzgrep`)
+- lzless:   planned       (symlink to `xzless`)
+- lzma:     not mentioned (symlink to `xz`)
+- lzmadec:  planned
+- lzmainfo: planned
+- lzmore:   planned       (symlink to `xzmore`)
+- unlzma:   planned       (symlink to `xz`)
+- xzcmp:    planned       (symlink to `xzdiff`)
+- xzdec:    planned
+- xzdiff:   planned
+- xzegrep:  planned       (symlink to `xzgrep`)
+- xzfgrep:  planned       (symlink to `xzgrep`)
+- xzgrep:   planned
+- xzless:   planned
+- xzmore:   planned
 ```
 
 ---
