@@ -7,14 +7,25 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Package
 - Check `meson.cross` and ensure its contents are valid for `muon`
 
+---
+
+## Update
+- https://git.sr.ht/~lattis/muon
+
+---
+
 ## Prepare
 - Depends on itself or `meson` to cross compile on a `glibc` host
 - `muon` from `muon-bootstrap` is binary identical to `muon` from `muon` from `muon-bootstrap` so prefer 2 stage bootstrap instead of 3
 - Rename `build-bootstrap/muon-bootstrap` to `build-bootstrap/muon` to leverage `glaucus-muon` which calls `muon` not `muon-bootstrap`
 
+---
+
 ## Configure
 - Prefer `builtin` (default) to `bestline` (`linenoise` fork) as `readline` implementation to prevent an additional dependency
 - `muon` enables their builtin `samurai` by default removing the need to maintain a separate version or use `CFLAGS=-DBOOTSTRAP_NO_SAMU`)
+
+---
 
 ## Other
 - `muon` defaults to `default_library=static` unlike `meson`
@@ -36,6 +47,8 @@ exec muon meson setup \
 - Run `muon -C build` before configure options instead of providing `build` as the last argument?
 - `-Dcpp_std=c++17` vs `c++23` for `muon`?
 
+---
+
 ## `meson`
 - `b_ndebug=true` disables assertions
 - `buildtype=release` sets `debug=false`
@@ -46,6 +59,8 @@ exec muon meson setup \
 - `abuild-meson` uses custom cross files on Alpine
 - When the prefix is `/usr`: `sysconfdir` defaults to `/etc`, `localstatedir` defaults to `/var`, and `sharedstatedir` defaults to `/var/lib`
 - `meson` only understands `cpu_family` and not `cpu`
+
+---
 
 ## References
 - https://codeberg.org/kiss-community/repo/pulls/126

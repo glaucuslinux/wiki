@@ -3,6 +3,11 @@ title: cmake
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://cmake.org/files/
+
+---
+
 ## Configure
 - `./bootstrap` accepts `cmake` variables after `--`
 - `-DBUILD_CursesDialog=OFF` prevents `ccmake` from being built
@@ -44,18 +49,28 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - There is no need to set `CMAKE_C_COMPILER`, `CMAKE_CXX_COMPILER`, `CMAKE_C_FLAGS`, `CMAKE_CXX_FLAGS` and `CMAKE_EXE_LINKER_FLAGS` as `cmake` automatically reads `CC`, `CXX`, `CFLAGS`, `CXXFLAGS` and `LDFLAGS` from the environment
 - `GNUInstallDirs` mentions that `SYSCONFDIR`, `LOCALSTATEDIR` and `RUNSTATEDIR` are special cases that accept absolute paths whereas other directories are relative paths to `PREFIX` which when set to `/usr` triggers this special case; do note that `cmake` does not treat `SHAREDSTATEDIR` as a special case and expects it to be `com` (relative to `/usr`, meaning `/usr/com`) which is not the case here as glaucus expects it to be `/var/lib` which is why we set it as an absolute value
 
+---
+
 ## Build
 - `cmake` can be built with `make` without requiring `ninja`,`samu` or `muon`
 
+---
+
 ## Package
 - Absolute paths are allowed for `CMAKE_INSTALL_<dir>`, but are not recommended
+
+---
 
 ## Other
 - `cmake` interprets `1/ON/YES/TRUE/Y` as `true`; glaucus recommends using `ON`
 - `cmake` interprets `0/OFF/NO/FALSE/N/IGNORE/NOTFOUND` as `false`; glaucus recommends using `OFF`
 
+---
+
 ## Old
 - Bootstrapping used to fail when `$MAKE` was set as it expects `cmake_make_processor=$MAKE` which is `make` on glaucus
+
+---
 
 ## References
 - https://cmake.org/cmake/help/latest/command/install.html

@@ -3,8 +3,16 @@ title: zstd
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://github.com/facebook/zstd/releases
+- https://github.com/facebook/zstd/tags
+
+---
+
 ## Prepare
 - The `notrace` patch is only for gcc 10, and is not needed with gcc 11+ as LTO works with zstd
+
+---
 
 ## Build
 - `zstd` was benchmarked with `zstd -b3 -e9 -i3 $file`
@@ -25,10 +33,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Do not override `CFLAGS` to pass preprocessor macros, instead use `CPPFLAGS`
 - Do not override `CFLAGS` for `lib` with `make -C lib CFLAGS="$CFLAGS"` as it removes `-fPIC` and other default flags including warnings
 
+---
+
 ## Package
 - Do not use the `make install` target as it builds and installs the static library as well
 - `PKGCONFIGDIR` controls where the `.pc` file is installed (not `PCLIBDIR`)
 - `-pthread` is included in `libzstd.pc` and is automatically passed when linking against it
+
+---
 
 ## Other
 - `make` is the official build system (other build systems, though compatible, are maintained by 3rd-parties)
@@ -38,8 +50,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Support for decoding legacy formats will be disabled by default (`ZSTD_LEGACY_SUPPORT=0`) from `1.6.0`
 - `zstd` is multithreaded, faster and more widely adopted compared to `brotli`
 
+---
+
 ## Old
 - `clear`'s `fopen` patch has an m mode (rbm) that is only for `glibc`
+
+---
 
 ## References
 - https://github.com/facebook/zstd/blob/dev/examples/README.md

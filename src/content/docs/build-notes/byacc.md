@@ -7,6 +7,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Other
 - May use `bison` instead
 
+---
+
+## Update
+- https://invisible-mirror.net/archives/byacc/
+
+---
+
 ## Configure
 ### Configure
 - `--program-prefix=b` is needed to install `byacc` as `byacc` and not `yacc`, the latter is a symlink provided later on `yacc -> byacc`
@@ -21,8 +28,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `--without-man2html` prevents checking for `man2html` which glaucus does not provide
 - Do not pass `--with-system-type` as it overrides `--host`
 
+---
+
 ## Other
 - Replaces `bison -y`
+
+---
 
 ## References
 - https://aur.archlinux.org/packages/byacc-bison

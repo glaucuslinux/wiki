@@ -3,10 +3,17 @@ title: musl
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://musl.libc.org/releases.html
+
+---
+
 ## Prepare
 - Depends on `mawk`
 - Does not depend on `linux-headers`
 - Removing `memcpy.s` and `memmove.s` forces `musl` to use the `C` implementations
+
+---
 
 ## Configure
 - `exec_prefix` is defined before `prefix` and should be explicitly specified after `make` for `musl-headers`
@@ -29,13 +36,19 @@ components to be optimized for speed: *
 - `--enable-optimize=perf`, `--enable-optimize=performance` and `--enable-optimize=speed` glob nothing
 - Explicitly set `--enable-shared` and `--disable-static` as `configure` sets `shared=auto` and `static=yes` by default
 
+---
+
 ## Build
 - Do not build with `lto`
+
+---
 
 ## Package
 - Install `musl-headers` after `linux-headers` to prevent collisions
 - `install-tools` is for the wrapper `musl-gcc`
 - The dynamic linker searches for shared libraries at run time under directories listed in `/etc/ld-musl-$ARCH.path` separated by colons or newlines
+
+---
 
 ## Other
 - `DT_RELR` support (`-z pack-relative-relocs`) has been upstreamed, and reduces size by 5 - 8%
@@ -66,6 +79,8 @@ components to be optimized for speed: *
 - `musl` treats all text as `utf8` and all non-ascii characters as first-class; no external locale files or conversion modules are needed
 - No need to remove `intl.h`/`libintl.h` as `gettext-tiny` doesn't provide them and `libintl.a` when configured with `LIBINTL=NONE`
 - Rich Felker advises against patching `configure` to support `--fast-math` as it breaks the ABI
+
+---
 
 ## References
 - https://blog.z3bra.org/2015/08/cross-compiling-with-pcc-and-musl.html

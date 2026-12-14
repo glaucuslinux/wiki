@@ -9,9 +9,19 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## Package
 - Check if `pam_cap.so`, `libcap.so` and `libpsx.so` should be executable like standalone binaries (`chmod +x`)?
 
+---
+
+## Update
+- https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/
+- https://sites.google.com/site/fullycapable/
+
+---
+
 ## Prepare
 - Depends on `linux-headers`
 - `progs/mkcapshdoc.sh` depends on `bash`
+
+---
 
 ## Configure
 - `DEBUG` is empty by default
@@ -24,8 +34,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `USE_GPERF=no` prevents the build system from depending on `gperf` and uses the fallback generator instead
 - `CAPSH_SHELL='-DSHELL=\"/bin/sh\"'` stops `capsh` from falling back to `/bin/bash`
 
+---
+
 ## Build
 - Does not support parallel build; complains about missing `cap_names.h` when it exists (a race condition probably..)
+
+---
 
 ## References
 - https://sites.google.com/site/fullycapable/who-ordered-libpsx

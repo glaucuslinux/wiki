@@ -7,8 +7,17 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Prepare
 - Check if it builds with `byacc` and that `bison` is not a hard dependency (like `flex`)
 
+---
+
+## Update
+- https://cdn.kernel.org/pub/linux/utils/kbd/
+
+---
+
 ## Prepare
 - Depends on `flex`; does not support `reflex`
+
+---
 
 ## Configure
 - Code coverage support is disabled by default
@@ -32,6 +41,8 @@ USE_BZIP2_TRUE=''
 - `resizecons` gets built and installed even with `RESIZECONS_PROGS=no`
 - Prefer default `datarootdir` and `datadir` (which is `/usr/share`) to `/usr/share/kbd`
 
+---
+
 ## Package
 - glaucus only provides `loadkeys` and `setfont`; the rest of the tools are removed (equivalent functionality to be provided by a `wayland` compositor and tools)
 - Do not create a `/usr/bin/open -> openvt` symlink as `open` is ambiguous nowadays
@@ -40,6 +51,8 @@ USE_BZIP2_TRUE=''
 - Remove `psf*` as fonts are already pre-built (no need to modify font tables at runtime)
 - Remove `resizecons` as we have `fb` and `kms` nowadays
 - Remove `unicode_start` and `unicode_stop` as they are small wrappers around `kbd_mode` and `setfont`
+
+---
 
 ## Other
 - Alpine's initramfs uses `busybox`'s `loadkmap` which only parses binary keymaps `.bmap`

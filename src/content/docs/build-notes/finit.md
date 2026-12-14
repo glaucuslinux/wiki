@@ -41,9 +41,17 @@ efivarfs /sys/firmware/efi/efivars efivarfs defaults 0 0
 
 ---
 
+## Update
+- https://github.com/finit-project/finit/releases
+- https://github.com/finit-project/finit/tags
+
+---
+
 ## Prepare
 - Optional dependency on `libcap` that is enabled by default as it allows services to run with minimal required privileges instead of `root` (see `doc/config/capabilities.md` and `src/service.c`)
 - `keventd` depends on `util-linux`'s `libblkid.so.1` and it is enabled by default
+
+---
 
 ## Configure
 - It is recommended to enable `auto-reload` (unlike `s6` which requires a database compilation with every change)
@@ -81,6 +89,8 @@ efivarfs /sys/firmware/efi/efivars efivarfs defaults 0 0
 - Both `plymouth` and `testserv` plugins are disabled by default (still we already pass `--disable-all-plugins` regardless)
 - Keep the `hook-scripts` plugin disabled by default as it is used for early boot debugging and kernel tracing, also it does not hurt to explicitly pass `--without-hook-scripts-path` (see `doc/plugins.md`)
 
+---
+
 ## Other
 - `finit` version `4` is not compatible with version `3`
 - `finit` version `5` provides its own device manager `keventd`
@@ -112,6 +122,8 @@ efivarfs /sys/firmware/efi/efivars efivarfs defaults 0 0
 - Runlevel `1` is the single-user mode without networking
 - Specifying `single` and `S` in the kernel cmdline starts `finit` with runlevel `1`
 - We keep an explicit `modprobe loop` in the `initramfs` of glaucus live iso as a safety measure given that the `loop` device is virtual and its `uevent` entry may not produce a `modalias`
+
+---
 
 ## References
 - https://finit-project.github.io/

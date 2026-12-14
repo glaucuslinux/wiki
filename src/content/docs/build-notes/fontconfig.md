@@ -3,6 +3,10 @@ title: fontconfig
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/releases
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tags
+
 - Prefer `muon` to `autotools`
 - The `.bz2` tarball is smaller without `autotools` being `autoreconf`ed
 

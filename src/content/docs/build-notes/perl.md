@@ -23,10 +23,17 @@ generate_uudmap.o: file not recognized: file format not recognized
 
 ---
 
+## Update
+- https://cpan.org/src/5.0/
+
+---
+
 ## Prepare
 - Depends on `mawk`
 - Does not depend on a loopback `lo` network device or a `/etc/hosts` file (only the test suite does)
 - No need to set `LDFLAGS="-Wl,-z,stack-size=2097152 -pthread"` or use stack size patches for `musl` on `x86_64` (only for `s390x`)
+
+---
 
 ## Configure
 - After running `Configure` a `config.sh` file containing configuration data will be generated
@@ -108,8 +115,12 @@ $dir/usr/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi
 - Do not use `-Accflags='-DNO_POSIX_2008_LOCALE -DNO_THREAD_SAFE_LOCALE'` as they let `perl` fallback to the old non-thread safe locale support (see `pod/perllocale.pod`)
 - `usevfork` is disabled by default on `linux` unlike `freebsd` (see `hints/linux.sh`)
 
+---
+
 ## Build
 - `make realclean` is equivalent to `make clean`
+
+---
 
 ## Package
 - Do not use `make install-strip` as it installs `man` pages and runs `installman` even when setting all `*man*` variables to `none`:
@@ -128,6 +139,8 @@ $dir/usr/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi
 - No need to add additional `find` statements to remove `.bs`, `.packlist`, `Change`, `README` and `TODO` as they do not exist given the method we use to install `perl`
 - `$dir/usr/bin/perl` and `$dir/usr/bin/perl$ver` are hard links meaning they are two names for the same file, so remove the latter versioned one `perl$ver`
 
+---
+
 ## Other
 - Even-numbered subreleases (like `5.40.x` and `5.42.x`) are stable maintenance releases (see `INSTALL`)
 - Odd-numbered subreleases (like `5.41.x` and `5.43.x`) are unstable development releases (see `INSTALL`)
@@ -139,6 +152,8 @@ $dir/usr/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi
 - The `Policy_sh.SH` script is run by `Configure` to generate `Policy.sh` for repeated builds and `-D` overrides `Policy.sh` definitions
 - `perl -V:config_args` shows how `perl` was configured
 - `perl` manpages take 20 MB (a 1/3 of its entire install size) so remove them
+
+---
 
 ## References
 ### Offline

@@ -7,8 +7,18 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Prepare
 - Might require patching for `cmake` version `4+`, also use `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`
 
+---
+
+## Update
+- https://github.com/libevent/libevent/releases
+- https://github.com/libevent/libevent/tags
+
+---
+
 ## Prepare
 - `cmake` is now the default build system and `autoconf` has been deprecated as of `2.2`
+
+---
 
 ## Configure
 - `clang` is able to build `libevent` with `lto` when `-DEVENT__ENABLE_GCC_HARDENING=ON` unlike `gcc`
@@ -21,8 +31,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Use `-DEVENT__LIBRARY_TYPE=SHARED` and not `-DBUILD_SHARED_LIBS=ON`
 - Use `-DEVENT__LIBRARY_TYPE=SHARED` and not `-DEVENT_LIBRARY_TYPE=SHARED` as the latter is only used internally
 
+---
+
 ## Package
 - Remove `bin/event_rpcgen.py` as it is for development purposes only
+
+---
 
 ## Other
 - `got` and `tmux` (both from `openbsd`) only depend on `libevent_core.so` (according to `llvm-readelf -d`)

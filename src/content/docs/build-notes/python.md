@@ -12,6 +12,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
+## Update
+- https://python.org/
+- https://python.org/ftp/python/
+
+---
+
 ## Prepare
 - As of `python` version `3.14.2` to work with `libressl` version `4.2.1` the following are needed:
   - patch `Modules/_ssl.c` as `libressl` does not declare `X509_VERIFY_PARAM_get_hostflags`
@@ -23,6 +29,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Depends on `which` in `$PATH`
 - Depends on `libgcov.a` from `gcc` when `--enable-optimizations` is enabled for `pgo`
 - No need to manually remove modules under `Modules/` as both `expat` and `mpdecimal` support the `--with-system` switch and `test-modules` can be explicitly disabled
+
+---
 
 ## Configure
 - `universalsdk` and `framework` are `macos` specific and are disabled by default on `linux` (see `configure.ac` and `Mac/README.rst`)
@@ -85,9 +93,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - No need to specify `--with-builtin-hashlib-hashes` as it defaults to `md5,sha1,sha2,sha3,blake2` which is good (see `configure.ac`)
 - `--with-system-ffi` was removed (see `Misc/HISTORY` and `Misc/NEWS`)
 
+---
+
 ## Build
 - Do not build `python` out-of-tree as it attempts to clean the directory `./build` and errors out doing so
 - No need to specify `CFLAGS_NODIST`, `CXXFLAGS_NODIST` and `LDFLAGS_NODIST` as build system automatically picks up global `$CFLAGS`, `$CXXFLAGS` and `$LDFLAGS`
+
+---
 
 ## Package
 - All `install` targets use `all` target as synchronization point to prevent race conditions with `pgo` builds (see `Makefile.pre.in`)
@@ -99,6 +111,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - We manually remove `ensurepip/`, `idlelib/`, `pydoc*`, `tkinter/` and `turtle*` as we have no use for `gui` and `ide` packages
 - No need to manually remove `readme`, `changelog`, `todo` or `news` files as they are mostly under `$dir/usr/lib/python3.14t/idlelib/` which we explicitly remove
 - No need to provide an `EXTERNALLY-MANAGED` marker file as we disable `ensurepip` post `make install` then manually remove the module
+
+---
 
 ## References
 ### Offline

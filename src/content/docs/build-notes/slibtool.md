@@ -16,6 +16,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Check if `libarchive` builds with `slibtoolize` now
 - Check if we can use `slibtool`'s `ltmain.sh` now
 
+---
+
+## Update
+- https://git.foss21.org/slibtool
+
+---
+
 ## Configure
 - `app` is an alias for `frontend` which is enabled by default
 - `glaucus-configure` works as `--sysconfdir=/etc` is needed to override the `/usr/etc` default
@@ -32,11 +39,15 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - No need to set any `NATIVE_*` variable
 - `PE_SUBSYSTEM` and `PE_IMAGE_BASE` are windows specific variables
 
+---
+
 ## Package
 - Do not create a `/usr/bin/glibtoolize` symlink
 - Do not create a `/usr/bin/libtoolize -> slibtool` symlink since `slibtool` does not handle `libtoolize` with the `stoolie` driver (several packages complain) (use `LIBTOOLIZE=slibtoolize` or create a `/usr/bin/libtoolize -> slibtoolize` symlink instead)
 - Do not create a `/usr/share/libtoolize` directory (use `/usr/share/libtool` instead)
 - Do not duplicate macros under `/usr/share/libtool/AC_CONFIG_MACRO_DIRS` (`aclocal` only searches `/usr/share/aclocal`)
+
+---
 
 ## Other
 - `LIBTOOL=slibtool` should be added to `MAKEFLAGS`
@@ -50,6 +61,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `slibtool-static`: equivalent of `-disable-shared` (use `rlibtool` instead)
 - `slibtool-shared`: equivalent of `-disable-static` (use `rlibtool` instead)
 - `autoreconf` copies files from `autoconf` and `automake` packages after installation and not from `/usr/share/libtool/build-aux`
+
+---
 
 ## References
 - https://dev.midipix.org/cross/slibtool/issue/5

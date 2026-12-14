@@ -9,6 +9,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Check if `--enable-small` causes major performance regressions or not
 - Check if `SKIP_WERROR_CHECK=yes ./configure` and `./configure --disable-werror` are equivalent
 
+---
+
+## Update
+- https://github.com/tukaani-project/xz/releases
+- https://github.com/tukaani-project/xz/tags
+
+---
+
 ## Configure
 - `alpine`'s patch is still needed even after `--disable-rpath`
 - `--enable-external-sha256` does not work with `musl` and is slower than the internal `sha256` implementation (see `INSTALL`)
@@ -24,8 +32,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `--enable-path-for-scripts` prepends `PREFIX` to `PATH` in `scripts` which we disable
 - `--enable-unaligned-access` is probably enabled by default
 
+---
+
 ## Package
 - Shipping `xzdec` and `lzmadec` without size optimizations and statically-linked `liblzma` isn't very useful (see `PACKAGERS`)
+
+---
 
 ## Other
 - Both `pxz` and `pixz` depend on `xz` and do not provide `liblzma` and hence are not drop-in replacements for `xz`
@@ -33,6 +45,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `tarlz` is faster than `lzip` in compression but is equal in decompression
 - The `extra` directory contains relatively "dangerous" scripts that can cause corruption
 - `toybox` plans to provide partial replacements for `xz` and utilities in its roadmap
+
+---
 
 ## References
 - https://github.com/tukaani-project/xz/blob/master/INSTALL

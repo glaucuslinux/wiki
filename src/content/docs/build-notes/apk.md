@@ -7,14 +7,26 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Other
 - May not use it
 
+---
+
+## Update
+- https://gitlab.alpinelinux.org/alpine/apk-tools/-/releases
+- https://gitlab.alpinelinux.org/alpine/apk-tools/-/tags
+
+---
+
 ## Configure
 - `-Dhelp=enabled` requires `lua`
+
+---
 
 ## Other
 - `apk` does not handle fifos correctly
 - `APKBUILD` files are not POSIX compliant
 - Generate valid Alpine `.tar.X` packages from glaucus build files and avoid generating binary `.apk` packages
 - Prefer Alpine's `abuild` to Arch's `makepkg` as the latter stores hidden files in tarballs (e.g. `.BUILDINFO`, `.MTREE` and `.PKGINFO`)
+
+---
 
 ## References
 - https://blog.orhun.dev/alpine-packaging-setup/

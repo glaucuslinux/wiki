@@ -3,7 +3,10 @@ title: curl
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
-- `curl` does not support recursive downloads, metalinks and same file multiconnect for security reasons
+## Update
+- https://curl.se/download/
+
+---
 
 ## Configure
 - We have to be explicit as `curl` specifies both `--enable` and `--disable` for every option
@@ -13,15 +16,22 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `--without-ldap` implicitly disables both `ldap` and `lber`
 - Disable `idn` as not many websites use internationalized domain names
 
+---
+
 ## Package
 - Symlink `/etc/ssl/certs/ca-certificates.crt` to `/etc/ssl/cert.pem`
 - `make install -C scripts` does nothing
 
+---
+
 ## Other
+- `curl` does not support recursive downloads, metalinks and same file multiconnect for security reasons
 - `msh3` was removed as of `8.16.0`
 - `nss` was removed as of `8.3.0`
 - `curl` dropped support for TLS libraries that do not support `TLSv1.3` (e.g. `bearssl`)
 - `-J` does not make sense with `lastpathpart()`; archive changes from `v$ver` to `$nom-$ver`
+
+---
 
 ## References
 - https://bugs.alpinelinux.org/issues/16980

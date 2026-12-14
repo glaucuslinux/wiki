@@ -3,6 +3,10 @@ title: toybox
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://landley.net/toybox/downloads/
+- https://github.com/landley/toybox/tags
+
 ## Prepare
 - Depends on `linux-headers`
 

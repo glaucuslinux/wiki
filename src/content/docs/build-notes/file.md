@@ -3,6 +3,11 @@ title: file
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://astron.com/pub/file/
+
+---
+
 ## Configure
 - Do not "try to look inside compressed files"
 - `--disable-static` is used by default

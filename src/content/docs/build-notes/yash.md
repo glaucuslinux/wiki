@@ -10,11 +10,21 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Other
 - Check if we can replace `bash` entirely even if we enable more features inside `bash` (will also require `yash` not going into POSIXly-correct mode when invoked as `sh`)
 
+---
+
+## Update
+- https://github.com/magicant/yash/releases
+- https://github.com/magicant/yash/tags
+
+---
+
 ## Prepare
 - Depends on `a2x` and `asciidoc`
 - Depends on `netbsd-curses` (`libterminfo.so` in particular)
 - `yash` provides its own command line editing library `lineedit` and does not depend on `libedit` or `readline` (this means that the custom bindings under `/etc/editrc` will not affect `yash`)
 - `install` target copies whatever is under `share/` to `DESTDIR` and we do not want `share/completion` as glaucus uses alternative software
+
+---
 
 ## Configure
 - All `--enable-*` flags are already enabled by default (see `configure`)
@@ -25,10 +35,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - No need to set `YASH_GETCWD_AUTO_MALLOC` as `musl` handles `getcwd` correctly
 - `--with-term-lib=terminfo` is the only required library to build and run `yash` (`curses`, `ncurses`, `ncursesw` and `tinfo` are not needed)
 
+---
+
 ## Package
 - `default` sources `sample` which sources `common`
 - `yash` loads `default` automatically if no `~/.yashrc` is detected
 - `share/config` is not needed as provide our own `default`
+
+---
 
 ## `yashrc` (or `default`)
 - `clobber` is enabled by default
@@ -50,6 +64,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `echo` is a shell builtin and it can print both local and exported variables, while `env` is an external command that only shows exported variables
 - It is not possible to reset all `bindkey`s and start from a clean state, so we keep things vanilla and only bind what is needed
 
+---
+
 ## Other
 - Can be cross-compiled properly now removing the need for `dash` in `chroot`
 - Initialization scripts are executed only if `yash` was invoked in interactive mode
@@ -62,6 +78,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Not all `set` options can be specified as a single character
 - Long format is case-insensitive and irrelevant non-alphanumeric characters are ignored (`--le-comp-debug` and `--LeCompDebug` are equivalent)
 - If `no` is prepended to a long option, the meaning is reversed
+
+---
 
 ## References
 - https://diva-portal.org/smash/get/diva2:1985766/FULLTEXT01.pdf
