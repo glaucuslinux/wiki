@@ -3,6 +3,12 @@ title: shadow
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## Update
+- https://github.com/shadow-maint/shadow/releases
+- https://github.com/shadow-maint/shadow/tags
+
+---
+
 - Explicitly specify `--bindir`
 - `/var/log/wtmp` records all logins and logouts
 - `/var/log/lastlog` records when each user last logged in

@@ -75,6 +75,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - cksum:     toybox
 - comm:      toybox
 - cp:        toybox
+* csplit:    pending
 - cut:       toybox
 - date:      toybox
 - dd:        toybox
@@ -86,9 +87,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - expand:    toybox
 * expr:      pending
 - false:     toybox
+- fmt:       toybox
 - fold:      toybox
 - groups:    toybox  (`groups` included in `id.c`) (same as `id -Gn`)
 - head:      toybox
+- hostid:    toybox  (example)
 - id:        toybox
 - install:   toybox  (`install` included in `cp.c`)
 - ln:        toybox
@@ -149,12 +152,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - b2sum:     planned
 - basenc:    not
 - chcon:     toybox  (android) (`selinux`)
-# csplit:    pending
 - dir:       not
 - dircolors: not
 - factor:    toybox
-# fmt:       toybox
-# hostid:    toybox  (example)
 - join:      planned
 - link:      toybox  (use `ln` instead)
 - numfmt:    planned
@@ -236,6 +236,26 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - locate:   not
 - updatedb: not
+```
+
+---
+
+## git
+- see if we can use `got` instead
+### Necessary
+```
+! git:                pending (`gitclone`, `gitinit`, `gitremote`, `gitfetch` and `gitcheckout` included in `git.c` and require `wget`)
+```
+
+### Unnecessary
+```
+- git-cvsserver:      not mentioned
+- git-receive-pack:   not mentioned
+- git-shell:          not mentioned
+- git-upload-archive: not mentioned
+- git-upload-pack:    not mentioned
+- gitk:               not mentioned
+- scalar:             not mentioned
 ```
 
 ---
@@ -459,7 +479,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * groupdel:  pending
 * groupmod:  planned
 - groups:    toybox        (`groups` included in `id.c`) (same as `id -Gn`) (`id` and `groups` were removed from `shadow` in `4.17.0`)
-- login:     toybox
+- login:     toybox        (`utmp`)
 - nologin:   toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - passwd:    toybox        (do not enable `PASSWD_SAD` as it adds code for no major benefits)
 - su:        toybox
@@ -522,7 +542,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
 ## util-linux (toybox for the binaries)
-- `toybox` provides the binaries while `util-linux` provides the headers and libraries
+- `toybox` provides the binaries while `util-linux` provides the libraries `libblkid` and `libuuid`
 ### Necessary
 ```
 * agetty:        not           (use `getty` instead) (`utmp`)
@@ -534,21 +554,20 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - dmesg:         toybox
 - eject:         toybox
 - fallocate:     toybox
-* fdisk:         pending
-* findmnt:       planned
+* fdisk:         pending       (use `gptfdisk` instead?)
 - flock:         toybox
 * fsck:          pending
 * fstrim:        planned
 - getopt:        toybox
 - getty:         toybox
-- hwclock:       toybox
+- hwclock:       toybox        (use `finit`'s `rtc` plugin instead?)
 - ionice:        toybox
 - iorenice:      toybox        (`iorenice` included in `ionice.c`)
 - kill:          toybox
 - logger:        toybox
-- login:         toybox
+- login:         toybox        (`utmp`)
 - losetup:       toybox
-* lsblk:         planned
+* lsblk:         planned       (use `blkid` and `cat /proc/partitions` instead)
 - mcookie:       toybox        (may be needed for `xwayland`)
 - mkswap:        toybox
 - mount:         toybox
@@ -559,7 +578,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - renice:        toybox
 - rfkill:        toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - setsid:        toybox
-* sfdisk:        not           (may be needed when installing)
 - su:            toybox
 - swapoff:       toybox
 - swapon:        toybox
@@ -597,6 +615,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - fdformat:      not
 - fincore:       not
 - findfs:        planned       (use `blkid` instead)
+- findmnt:       planned       (use `cat /proc/mounts`, `df`, `mount` or `mountpoint` instead)
 - fsck.cramfs:   not
 - fsck.minix:    not
 - fsfreeze:      toybox
@@ -612,9 +631,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lastb:         not           (`utmp`) (`lastb` is a symlink to `last`)
 - lastlog2:      not mentioned (`utmp`)
 - ldattach:      not
+- line:          not mentioned (use `sed 1q` or `head -n 1` instead)
 - look:          not           (use `grep '^pattern'` instead)
 - lsclocks:      not mentioned
-- lscpu:         planned
+- lscpu:         planned (use `cat /proc/cpuinfo` instead)
 - lsfd:          not mentioned (toybox provides the older `lsof` instead)
 - lsipc:         not
 - lsirq:         not mentioned
@@ -627,12 +647,15 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - mkfs.cramfs:   not
 - mkfs.minix:    not
 - mkfs:          not
+- more:          pending (use `less` instead)
 - namei:         not
 - newgrp:        not           (`sg` is a symlink to `newgrp`)
 - nsenter:       toybox
 - partx:         not           (use `partprobe` or `blockdev --rereadpt` instead)
 - pg:            not mentioned
 - pipesz:        not mentioned
+- pylibmount:    not mentioned
+- raw:           not
 - readprofile:   not
 - rename:        not mentioned (use `mv` instead as `roadmap.html` has not been updated yet)
 - resizepart:    not           (use `partprobe` or `blockdev --rereadpt` instead)
@@ -647,6 +670,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
                                (`i386`, `uname26` and `x86_64` are not planned)
 - setpriv:       not mentioned
 - setterm:       not
+- sfdisk:        not           (may be needed when installing)
 - sulogin:       pending
 - swaplabel:     not
 - tunelp:        not mentioned
