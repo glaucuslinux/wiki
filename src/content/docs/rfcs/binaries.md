@@ -557,7 +557,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * fdisk:         pending       (use `gptfdisk` instead?)
 - flock:         toybox
 * fsck:          pending
-* fstrim:        planned
+* fstrim:        planned       (`util-linux` version requires `libmount`)
 - getopt:        toybox
 - getty:         toybox
 - hwclock:       toybox        (use `finit`'s `rtc` plugin instead?)
