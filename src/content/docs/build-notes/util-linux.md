@@ -6,17 +6,22 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## TODO
 ### Prepare
 - Check if `util-linux` builds fine with `byacc` and `wak` or are `bison` and `gawk` required?
+- Check if we can use `./autogen.sh` or stick with `autoreconf -vfis` as `./autogen.sh` requires GNU `gettext` (not `gettext-tiny`), `gtkdocize` and `bison`
+- Check if we can remove `util-linux` completely:
+  - Currently we disable all binaries from `util-linux` and use `toybox` as the main provider
+  - We only require `libblkid` for `finit`'s `keventd` (if we decide to stick with `mdevd` then `keventd` and `libblkid` will not be needed)
+  - We only require `libuuid` for `erofs-utils` (which is optional and can be removed as well?)
 
 ---
 
 ## Update
 - https://kernel.org/pub/linux/utils/util-linux/
+- https://github.com/util-linux/util-linux/tags
 
 ---
 
 ## Prepare
 - No need to provide `sys/ttydefaults.h` as `musl` provides its own copy
-- Use `autoreconf -vfis` as `./autogen.sh` requires GNU `gettext` (not `gettext-tiny`), `gtkdocize` and `bison`
 - `col` requires `glibc` (disabled by default on `musl`)
 - `lsblk` requires `/sys/dev/block`
 - `more` has an optional dependency on `libmagic` from `file`
