@@ -10,64 +10,82 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## Prepare
 - Depends on `linux-headers`
 
-- `toybox`'s `cpio` defaults to `newc`, and is as fast as `bsdcpio`
-  - `-H newc` causes a kernel panic
-  - not using `-H newc` causes cpio magic coruption instead (does not panic though)
-- `toybox`'s `chgrp` is `chown` as well
-- `toybox`'s `base32` is bundled with `base64`
 - Do we need to run `scripts/genconfig.sh` before `make`?
 - `scripts/genconfig.sh` and tests depend on `bash`
-- `find` from `findutils` is about twice as fast as the one from `toybox`
 - `toybox`'s `ip` is unable to set interfaces up
 - `musl` recommends using `getconf` (and `iconv`?) from `toybox`
 - `toybox`'s `sysctl —system` vs `-p`
 - `sysctl.d` directory is better than `sysctl.conf` file as you're just dropping files in there instead of editing a file in place
 - `sysctl` configuration: https://github.com/k4yt3x/sysctl
-- prefer `toybox`'s `groups` to `shadow`'s
 - This symbol is always set: `TOYBOX_UTMPX=y`
 - Provides better SELinux support compared to `busybox`
 - `toybox`'s commands for android only show when cross-compiling for android
 - `sbase` utilities (e.g. `rm`) do not work well with autotools
 - `sbase` and `ubase` utilities can be built as single binaries (`sbase-box` and `ubase-box` respectively) similar to busybox and toybox
-- `chattr` and `lsattr` use `ioctl()` and not `xattr()`; unlike `getfattr` and `setfattr`
 - consider enabling `tree` and other useful utilities without bloating the overall size of the final executable
 
 ## Replaces
 - `bc`
-  - toybox's `bc` is at least 20 times slower for larger numbers despite being based on gavin's implementation
-  - toybox also does not provide `dc`
+  - `toybox`'s `bc` is at least 20 times slower for larger numbers despite being based on gavin's implementation
+  - `toybox` also does not provide `dc`
 - `bzip2`
 - `coreutils`
 - `diffutils`
 - `findutils`
   - `toybox`'s `find` is approximately two times slower
   - `find -delete` is not POSIX but `toybox find` supports it still
-- `grep`; toybox's `grep` is at least 10 times slower
+- `grep`
+  - `toybox`'s `grep` is at least 10 times slower
 - `gzip`
+- `kmod`
 - `libarchive`'s `bsdcpio`
-- `patch`; `toybox`'s `patch` already does `--no-backup-if-mismatch` by default
-- `pciutils`; `hwdata` provides the necessary `.ids` files
-- `procps-ng`; `toybox` provides `top` but not `hugetop`, `pidwait`, `slabtop` (planned) and `tload` (not planned)
-- `psmisc`; `toybox` is planning on providing `fuser`, `pstree`, `peekfd` and `prtstat` (but not `pslog` or `pstree.x11`)
+  - `toybox`'s `cpio` defaults to `newc`, and is as fast as `bsdcpio`
+  - `-H newc` causes a kernel panic
+  - not using `-H newc` causes cpio magic coruption instead (does not panic though)
+- `parted`'s `partprobe`
+- `patch`
+  - `toybox`'s `patch` already does `--no-backup-if-mismatch` by default
+- `pciutils`
+  - `hwdata` provides the necessary `.ids` files
+- `procps-ng`
+  - `toybox` provides `top` but not `hugetop`, `pidwait`, `slabtop` (planned) and `tload` (not planned)
+- `psmisc`
+  - `toybox` is planning on providing `fuser`, `pstree`, `peekfd` and `prtstat` (but not `pslog` or `pstree.x11`)
 - `sed`
-- `shadow`; no `usermod`, no `gpasswd`, buggy `useradd` and `userdel`?, use `groupadd` and `groupdel` to add/remove existing users to existing groups
-- `usbutils`; `hwdata` provides the necessary `.ids` files
+- `shadow`
+  - no `usermod` or `gpasswd`
+  - buggy `useradd` and `userdel` (use `groupadd` and `groupdel` to add/remove existing users to existing groups)?
+- `usbutils`
+  - `hwdata` provides the necessary `.ids` files
+- `util-linux`
+  - `toybox mount` does `--bind` by default and auto detects `loop`
+  - `util-linux` is only provided for `libblkid` (`finit`'s `keventd`) and `libuuid` (`erofs-utils`)
 - `which`
 
 ## Does Not Replace
-- `e2fsprogs`; no `ext4` support
-- `file`; limited `file` implementation
-- `fping`; limited `ping` implementation
+- `e2fsprogs`
+  - no `ext4` support
+  - `chattr` and `lsattr` use `ioctl()` and not `xattr()`; unlike `getfattr` and `setfattr`
+- `file`
+  - limited `file` implementation
+- `fping`
+  - limited `ping` implementation
+- `git`
+  - use `got` instead?
 - `iproute2`
-- `kbd`; busybox has `loadkmap` which "works" with the older `bkeymaps` (`kbd`'s predecessor)
-- `less`; limited implementation
-- `mandoc`; limited `man` implementation
-- `neatvi`; limited `vi` implementation
+- `kbd`
+  - busybox has `loadkmap` which "works" with the older `bkeymaps` (`kbd`'s predecessor)
+- `less`
+  - limited implementation
+- `mandoc`
+  - limited `man` implementation, but we don't provide `man` pages so it doesn't matter
+- `neatvi`
+  - limited `vi` implementation
 - `sdhcp`
-- `util-linux`:
-  - limited implementations like `swapon`
-  - `toybox mount` does `--bind` by default and auto detects `loop`
-- `wget2`; limited `wget` implementation
+- `wget2`
+  - limited `wget` implementation
+  - use `curl` instead
+- `xz`
 
 ## Shell Builtins
 - `.` (POSIX) (bash, dash, oksh, yash)

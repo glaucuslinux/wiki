@@ -23,13 +23,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
 ## Build
-- `make HAVE_MNL=n` stops `tipc`, `devlink`, `rdma`, `dcb`, `vdpa`, `netshaper` from being built
+- `make HAVE_MNL=n` stops `dcb`, `devlink`, `dpll`, `netshaper`, `rdma`, `tipc` and `vdpa` from being built
 
 ---
 
 ## Package
 - By default `libnetlink.a` and `libnetlink.h` are not installed
-- `make HAVE_MNL=n install` stops `tipc`, `devlink`, `rdma`, `dcb`, `vdpa`, `netshaper` from being installed
+- `make HAVE_MNL=n install` stops `dcb`, `devlink`, `dpll`, `netshaper`, `rdma`, `tipc` and `vdpa` from being installed
 
 ---
 
