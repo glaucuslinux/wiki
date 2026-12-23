@@ -299,6 +299,41 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
+## iproute2 (toybox)
+### Necessary
+```
+* ip:        pending
+```
+
+### Unnecessary
+```
+- arpd:      not mentioned
+- bridge:    not mentioned (use `brctl` instead)
+- ctstat:    not mentioned (symlink to `lnstat`)
+- dcb:       not mentioned (requires `libmnl`)
+- devlink:   not mentioned (requires `libmnl`)
+- dpll:      not mentioned (requires `libmnl`, added in `6.19.0`)
+- genl:      not mentioned
+- ifcfg:     not mentioned (removed in `5.16.0`)
+- ifstat:    not mentioned
+- lnstat:    not mentioned
+- netshaper: not mentioned (requires `libmnl`)
+- nstat:     not mentioned
+- rdma:      not mentioned (requires `libmnl`)
+- routef:    not mentioned (removed in `5.16.0`)
+- routel:    not mentioned (rewritten in `python`)
+- rtacct:    not mentioned
+- rtmon:     not mentioned
+- rtpr:      not mentioned (removed in `5.16.0`)
+- rtstat:    not mentioned (symlink to `lnstat`)
+- ss:        not mentioned (use `netcat` instead)
+- tc:        not mentioned
+- tipc:      not mentioned (requires `libmnl`)
+- vdpa:      not mentioned (requires `libmnl`)
+```
+
+---
+
 ## kbd
 ### Necessary
 ```
