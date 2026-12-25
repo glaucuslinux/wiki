@@ -10,9 +10,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - [`compiler-rt`](https://compiler-rt.llvm.org/): runtime compiler support libraries implementation
 - [`finit`](https://finit-project.github.io/): init system and service manager
 - [`flex`](https://github.com/westes/flex): lex implementation
-- [`fping`](https://fping.org/): ping implementation
 - [`gettext-tiny`](https://github.com/sabotage-linux/gettext-tiny): gettext implementation
-- [`iproute2`](https://wiki.linuxfoundation.org/networking/iproute2): networking utilities
 - [`labwc`](https://labwc.github.io/): wayland compositor
 - [`less`](https://greenwoodsoftware.com/less/): terminal pager
 - [`libarchive`](https://libarchive.org/): archive and compression library
@@ -33,7 +31,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - [`neatvi`](https://github.com/aligrudi/neatvi): terminal text editor
 - [`netbsd-curses`](https://github.com/sabotage-linux/netbsd-curses): curses library
 - [`please`](https://codeberg.org/retucio/please): privilege escalation tool
-- [`sdhcp`](https://github.com/michaelforney/sdhcp): DHCP client
 - [`sff`](https://codeberg.org/sylphenix/sff): terminal file manager
 - [`slibtool`](https://git.foss21.org/slibtool): libtool implementation
 - [`sortix libz`](https://sortix.org/libz/): zlib implementation
