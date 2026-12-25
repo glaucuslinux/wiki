@@ -40,7 +40,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 * bzip2:        not
-- bunzip2:      toybox        (`bunzip2` included in `bzcat.c`)
+- bunzip2:      toybox        (included in `bzcat.c`)
 - bzcat:        toybox
 ```
 
@@ -63,15 +63,15 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## coreutils (toybox)
 ### Necessary
 ```
-- [:         toybox  (`[` included in `test.c`, aka `TEST_GLUE`)
-- arch:      toybox  (`arch` included in `uname.c`)
-- base32:    toybox  (`base32` included in `base64.c`)
+- [:         toybox  (included in `test.c`, aka `TEST_GLUE`)
+- arch:      toybox  (included in `uname.c`)
+- base32:    toybox  (included in `base64.c`)
 - base64:    toybox
 - basename:  toybox
 - cat:       toybox
 - chgrp:     toybox
 - chmod:     toybox
-- chown:     toybox  (`chown` included in `chgrp.c`)
+- chown:     toybox  (included in `chgrp.c`)
 - chroot:    toybox
 - cksum:     toybox
 - comm:      toybox
@@ -90,39 +90,39 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - false:     toybox
 - fmt:       toybox
 - fold:      toybox
-- groups:    toybox  (`groups` included in `id.c`) (same as `id -Gn`)
+- groups:    toybox  (included in `id.c`) (same as `id -Gn`)
 - head:      toybox
 ? hostid:    toybox  (example)
 - id:        toybox
-- install:   toybox  (`install` included in `cp.c`)
+- install:   toybox  (included in `cp.c`)
 - ln:        toybox
-- logname:   toybox  (`logname` included in `id.c`)
+- logname:   toybox  (included in `id.c`)
 - ls:        toybox
-- md5sum:    toybox  (`md5sum` included in `md5sum.c`)
+- md5sum:    toybox  (included in `md5sum.c`)
 - mkdir:     toybox
 - mkfifo:    toybox
 - mknod:     toybox
 - mktemp:    toybox
-- mv:        toybox  (`mv` included in `cp.c`)
+- mv:        toybox  (included in `cp.c`)
 - nice:      toybox
 - nl:        toybox
 - nohup:     toybox
-- nproc:     toybox  (`nproc` included in `taskset.c`)
+- nproc:     toybox  (included in `taskset.c`)
 - od:        toybox
 - paste:     toybox
 - printenv:  toybox
 - printf:    toybox
 - pwd:       toybox
 - readlink:  toybox
-- realpath:  toybox  (`realpath` included in `readlink.c`)
+- realpath:  toybox  (included in `readlink.c`)
 - rm:        toybox
 - rmdir:     toybox
 - seq:       toybox  (requires floating point support `TOYBOX_FLOAT`)
-- sha1sum:   toybox  (`sha1sum` included in `md5sum.c`)
-- sha224sum: toybox  (`sha224sum` included in `md5sum.c`)
-- sha256sum: toybox  (`sha256sum` included in `md5sum.c`)
-- sha384sum: toybox  (`sha384sum` included in `md5sum.c`)
-- sha512sum: toybox  (`sha512sum` included in `md5sum.c`)
+- sha1sum:   toybox  (included in `md5sum.c`)
+- sha224sum: toybox  (included in `md5sum.c`)
+- sha256sum: toybox  (included in `md5sum.c`)
+- sha384sum: toybox  (included in `md5sum.c`)
+- sha512sum: toybox  (included in `md5sum.c`)
 - shuf:      toybox
 - sleep:     toybox
 - sort:      toybox
@@ -144,7 +144,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - uname:     toybox
 - uniq:      toybox
 - wc:        toybox
-- whoami:    toybox  (`whoami` included in `id.c`)
+- whoami:    toybox  (included in `id.c`)
 - yes:       toybox
 ```
 
@@ -195,10 +195,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 ! badblocks:    not           (`e2fsck -c` requires `badblocks`)
-- chattr:       toybox        (`chattr` included in `lsattr.c`)
+- chattr:       toybox        (included in `lsattr.c`)
 ! e2fsck:       planned       (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
                               (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
-- lsattr:       toybox        (`lsattr` included in `lsattr.c`)
+- lsattr:       toybox        (included in `lsattr.c`)
 ! mke2fs:       planned       (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
                               (`mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`)
 ! resize2fs:    planned
@@ -269,8 +269,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ### Unnecessary
 ```
-- egrep: toybox (`egrep` included in `grep.c` and automatically uses `grep -E` instead)
-- fgrep: toybox (`fgrep` included in `grep.c` and automatically uses `grep -F` instead)
+- egrep: toybox (included in `grep.c` and automatically uses `grep -E` instead)
+- fgrep: toybox (included in `grep.c` and automatically uses `grep -F` instead)
 ```
 
 ---
@@ -279,8 +279,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 - gzip:       toybox
-- gunzip:     toybox  (`gunzip` included in `gzip.c`)
-- zcat:       toybox  (`zcat` included in `gzip.c`)
+- gunzip:     toybox  (included in `gzip.c`)
+- zcat:       toybox  (included in `gzip.c`)
 ```
 
 ### Unnecessary
@@ -335,11 +335,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
-## iputils
+## iputils (toybox)
 ### Necessary
 ```
-- ping:        toybox (`ping4` and `ping6` are symlinks to `ping`)
-- tracepath:   not mentioned (tracepath6 is a symlink to `tracepath`)
+- ping:        toybox (`ping4` and `ping6` are legacy symlinks to `ping`)
+- ping6:       toybox (included in `ping.c`)
+* tracepath:   planned (see `status.html`) (`tracepath6` is a legacy symlink to `tracepath`)
 ```
 
 ### Unnecessary
@@ -352,7 +353,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - rarpd:       not mentioned
 - rdisc:       not mentioned
 - tftpd:       pending
-- traceroute6: a
+- traceroute:  pending
+- traceroute6: pending (included in `traceroute.c`)
 ```
 
 ---
@@ -360,8 +362,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## kbd
 ### Necessary
 ```
-- chvt:            toybox        (`chvt` included in `openvt.c`)
-- deallocvt:       toybox        (`deallocvt` included in `openvt.c`)
+- chvt:            toybox        (included in `openvt.c`)
+- deallocvt:       toybox        (included in `openvt.c`)
 ! loadkeys:        not mentioned
 - openvt:          toybox
 ! setfont:         not mentioned
@@ -484,7 +486,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## pciutils (toybox)
 ### Necessary
 ```
-- lspci:         toybox (`lspci` included in `lsusb.c`)
+- lspci:         toybox (included in `lsusb.c`)
 ```
 
 ### Unnecessary
@@ -501,14 +503,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - free:    toybox
 - kill:    toybox
-- pgrep:   toybox        (`pgrep` included in `ps.c`)
+- pgrep:   toybox        (included in `ps.c`)
 - pidof:   toybox        (provide `pidof` but use `pgrep` instead)
-- pkill:   toybox        (`pkill` included in `ps.c`)
+- pkill:   toybox        (included in `ps.c`)
 - pmap:    toybox
 - ps:      toybox
 - pwdx:    toybox
 - sysctl:  toybox
-- top:     toybox        (`top` included in `ps.c`)
+- top:     toybox        (included in `ps.c`)
 - uptime:  toybox
 - vmstat:  toybox
 - watch:   toybox
@@ -560,7 +562,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * groupadd:  pending
 * groupdel:  pending
 * groupmod:  planned
-- groups:    toybox        (`groups` included in `id.c`) (same as `id -Gn`) (`id` and `groups` were removed from `shadow` in `4.17.0`)
+- groups:    toybox        (included in `id.c`) (same as `id -Gn`) (`id` and `groups` were removed from `shadow` in `4.17.0`)
 - login:     toybox        (`utmp`)
 - nologin:   toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - passwd:    toybox        (do not enable `PASSWD_SAD` as it adds code for no major benefits)
@@ -602,7 +604,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## shell builtins (toybox)
 - Providing these as standalone binaries is mandated by POSIX (with the exception of `help` and `time`?)
 - Without these `exec $tool` (e.g. `$tool` is `true`) fails as shell builtins can not be `exec`ed into
-- Only the builtins that toybox implements as standalone applets are listed
+- The following is a list of the builtins implemented by toybox
 ```
 - [ (same as `test`)
 - echo
@@ -622,7 +624,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## sysvinit (toybox)
 ### Unnecessary
 ```
-- killall5: toybox (`killall5` included in `kill.c`)
+- killall5: toybox (included in `kill.c`)
 ```
 
 ---
@@ -632,15 +634,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Useful to have
 ```
 - acpi
-- ascii
-- blkdiscard
 - dnsdomainname: (included in `hostname.c`)
-- dos2unix
-- fsfreeze
 - fsync
 - getconf:       (complements `musl`)
-- halt:          (included in `reboot.c`) (use `finit`'s `halt` symlink to `initctl`)
-- help
 - host
 - hostname
 - httpd
@@ -649,25 +645,17 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - inotifyd
 - iotop:         (included in `ps.c`) (may also add `btop`)
 - makedevs
-- microcom
 - mkpasswd
 - nc:            (included in `netcat.c`)
 - netcat
 - netstat
-- oneit
-- poweroff:      (included in `reboot.c`) (use `finit`'s `poweroff` symlink to `initctl`)
 - pwgen
-! readelf:       (use `llvm-readelf` instead)
-- reboot:        (use `finit`'s `reboot` symlink to `initctl`)
 - sha3sum
 - sntp
 - strace:        pending
-! strings        (use `llvm-strings` instead)
 - time:          (not provided by `yash`)
 - ts
 - tunctl
-- unicode:       (included in `ascii.c`)
-- unix2dos:      (included in `dos2unix.c`)
 - uudecode
 - uuencode
 - watchdog
@@ -675,9 +663,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ### Unnecessary
 ```
+- ascii
 - bootchartd:  pending
 - count:       (use `wc` instead)
 - devmem:      (not for desktop use)
+- dos2unix
 - freeramdisk: (for the older `initrd`, modern `initramfs` use `tmpfs`)
 - ftpget
 - ftpput:      (included in `ftpget.c`)
@@ -687,7 +677,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - gpioget:     (included in `gpiod.c`)
 - gpioinfo:    (included in `gpiod.c`)
 - gpioset:     (included in `gpiod.c`)
+! halt:        (included in `reboot.c`) (use `finit`'s `halt` symlink to `initctl`)
 - hd:          (use `od` instead)
+! help:        (use `help` the shell builtin instead)
 - hexedit:     (use `od` instead)
 - i2cdetect:   (included in `i2ctools.c`)
 - i2cdump:     (included in `i2ctools.c`)
@@ -695,18 +687,26 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - i2cset:      (included in `i2ctools.c`)
 - i2ctransfer: (included in `i2ctools.c`)
 - memeater:    (debugging)
+- microcom
 - mix:         (`oss`)
 - nbd-client:  (included in `nbd_client.c`)
 - nbd-server:  (included in `nbd_server.c`)
 - nbd_client
 - nbd_server
+- oneit:       (use the custom `init` script in our `initramfs` to `switch_root` instead then use `finit`)
+- poweroff:    (included in `reboot.c`) (use `finit`'s `poweroff` symlink to `initctl`)
 - readahead
+! readelf:     (use `llvm-readelf` instead)
+! reboot:      (use `finit`'s `reboot` symlink to `initctl`)
 - setfattr:    (`attr`)
+! strings      (use `llvm-strings` instead)
 - tcpsvd:      pending
 - telnet:      pending
 - telnetd:     pending
 - tftp:        pending
 - udpsvd:      pending (included in `tcpsvd.c`)
+- unicode:     (included in `ascii.c`)
+- unix2dos:    (included in `dos2unix.c`)
 - usleep:      (use `sleep` instead as it supports fractions and is POSIX)
 - vconfig
 - xxd:         (use `od` instead)
@@ -735,6 +735,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 * agetty:        not           (use `getty` instead) (`utmp`)
+? blkdiscard:    toybox        (necessary for now because `fstrim` is planned)
 - blkid:         toybox
 - blockdev:      toybox
 - cal:           toybox
@@ -749,9 +750,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * fstrim:        planned       (`util-linux` version requires `libmount`)
 - getopt:        toybox
 * getty:         pending
-- hwclock:       toybox        (use `finit`'s `rtc` plugin instead?)
+? hwclock:       toybox        (use `finit`'s `rtc` plugin instead?)
 - ionice:        toybox
-- iorenice:      toybox        (`iorenice` included in `ionice.c`)
+- iorenice:      toybox        (included in `ionice.c`)
 - kill:          toybox
 - logger:        toybox
 - login:         toybox        (`utmp`)
@@ -762,8 +763,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - mount:         toybox
 - mountpoint:    toybox
 - nologin:       toybox        (see `news.html` as `roadmap.html` has not been updated yet)
-- pivot_root:    toybox        (provide `pivot_root` but use `switch_root` instead)
-- prlimit:       toybox        (`prlimit` included in `ulimit.c`)
+? pivot_root:    toybox        (provide `pivot_root` but use `switch_root` instead)
+- prlimit:       toybox        (included in `ulimit.c`)
 - renice:        toybox
 - rfkill:        toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - setsid:        toybox
@@ -780,7 +781,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - addpart:       planned       (use `partprobe` or `blockdev --rereadpt` instead)
 - bits:          not
-? blkdiscard:    toybox        (necessary for now because `fstrim` is planned)
 - blkpr:         not mentioned
 - blkzone:       not
 - cfdisk:        not
@@ -865,7 +865,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - tunelp:        not mentioned
 ? uclampset:     toybox
 - ul:            not
-- unshare:       toybox        (`unshare` included in `nsenter.c`)
+- unshare:       toybox        (included in `nsenter.c`)
 - utmpdump:      not           (`utmp`)
 - uuidd:         not
 - uuidparse:     not

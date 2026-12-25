@@ -13,13 +13,16 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Depends on `libz` when `TOYBOX_LIBZ` is enabled
 
 ## Configure
-- Do we need to run `scripts/genconfig.sh` before `make`?
-- `scripts/genconfig.sh` and tests depend on `bash`
+- Do not run `scripts/genconfig.sh` before `make` as we already provide a working `make` in our `$PATH` (see `faq.html`)
 - Do not disable `TOYBOX_LIBCRYPTO` as it pulls in `lib/hash.c` implementations which make `*sum` commands at least 6-8 times slower
 - `musl` recommends using `getconf` (and `iconv`?) from `toybox`
 - This symbol is always set: `TOYBOX_UTMPX=y`
 - `toybox`'s android commands and configuration only show when cross-compiling for android
 - `hostid` is an obsolete command still in POSIX and is still needed (see `toys/example/README`)
+- Do not use `toybox init` and `oneit`:
+  - we already provide a custom `init` script in our `initramfs` to `switch_root`
+  - we are already using `finit` as the default init system later on
+  - `oneit` spawns a single child process and reaps zombies until it exits
 
 ## Replaces
 - `bc`
@@ -43,6 +46,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
     - defaults to `newc`
     - `-H newc` causes a kernel panic
     - not using `-H newc` causes cpio magic coruption instead (does not panic though)
+    - see `faq.html` as it mentions that `toybox cpio` does not accept synthetic filesystem metadata
   - `toybox tar`
     - approximately 1.5 to two times slower
     - supports `--no-same-owner` as `o`
@@ -108,6 +112,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `true`
 - `ulimit`
 
+## Package
+- `make list` can't be used in a loop when installing symlinks as it shows `defconfig` tools and not ours
+
 ## Other
 - `sbase` utilities (e.g. `rm`) do not work well with autotools
 - `sbase` and `ubase` can be built as multicall binaries (`sbase-box` and `ubase-box` respectively) similar to busybox and toybox
@@ -135,6 +142,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - https://landley.net/toybox/faq.html
 - https://landley.net/toybox/help.html
 - https://landley.net/toybox/index.html
+- https://landley.net/toybox/quick.html
 - https://landley.net/toybox/roadmap.html
 - https://landley.net/toybox/status.html
 - https://lists.landley.net/pipermail/toybox/2024-February/009084.html
