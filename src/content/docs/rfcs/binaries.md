@@ -327,7 +327,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - rtmon:     not mentioned
 - rtpr:      not mentioned (removed in `5.16.0`)
 - rtstat:    not mentioned (symlink to `lnstat`)
-- ss:        not mentioned (use `netcat` instead)
+- ss:        not mentioned (use `netstat` instead)
 - tc:        not mentioned
 - tipc:      not mentioned (requires `libmnl`)
 - vdpa:      not mentioned (requires `libmnl`)
@@ -434,6 +434,21 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Unnecessary
 ```
 - bsdcat:   not mentioned (use `zcat` or `bzcat` instead)
+```
+
+---
+
+## libressl
+### Necessary
+```
+! openssl:   not
+```
+
+### Unnecessary
+```
+- nc:        (included in `netcat.c`) (prefer `libressl nc` aka `openbsd nc` instead)
+- netcat:    toybox
+- ocspcheck: not mentioned
 ```
 
 ---
@@ -546,6 +561,21 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
+## sdhcp (toybox)
+### Necessary
+```
+* dhcp:       pending
+? dhcp6:      pending
+```
+
+### Unnecessary
+```
+- dhcpd:      pending
+- dumpleases: pending
+```
+
+---
+
 ## sed (toybox)
 ### Necessary
 ```
@@ -634,31 +664,32 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Useful to have
 ```
 - acpi
+? arp:           pending
+? crond:         pending
+? crontab:       pending
 - dnsdomainname: (included in `hostname.c`)
-- fsync
+- fsync:         (complements `sync`)
 - getconf:       (complements `musl`)
 - host
 - hostname
-- httpd
 ? iconv:         (complements `musl`)
-- ifconfig
-- inotifyd
+? ifconfig
+? inotifyd
 - iotop:         (included in `ps.c`) (may also add `btop`)
-- makedevs
-- mkpasswd
-- nc:            (included in `netcat.c`)
-- netcat
+? klogd:         pending
+? lsof:          pending
+? makedevs
+? mdev:          pending
 - netstat
-- pwgen
-- sha3sum
-- sntp
+? pwgen
+? route:         pending
+? sntp
 - strace:        pending
+? syslogd:       pending
 - time:          (not provided by `yash`)
-- ts
-- tunctl
-- uudecode
-- uuencode
-- watchdog
+? ts
+? tunctl
+? watchdog
 ```
 
 ### Unnecessary
@@ -679,8 +710,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - gpioset:     (included in `gpiod.c`)
 ! halt:        (included in `reboot.c`) (use `finit`'s `halt` symlink to `initctl`)
 - hd:          (use `od` instead)
-! help:        (use `help` the shell builtin instead)
+! help:        (reserve `help` for the shell builtin instead) (use `toybox --help $command` or `toybox $command --help` instead)
 - hexedit:     (use `od` instead)
+- httpd
 - i2cdetect:   (included in `i2ctools.c`)
 - i2cdump:     (included in `i2ctools.c`)
 - i2cget:      (included in `i2ctools.c`)
@@ -699,6 +731,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ! readelf:     (use `llvm-readelf` instead)
 ! reboot:      (use `finit`'s `reboot` symlink to `initctl`)
 - setfattr:    (`attr`)
+- sha3sum
 ! strings      (use `llvm-strings` instead)
 - tcpsvd:      pending
 - telnet:      pending
@@ -708,6 +741,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - unicode:     (included in `ascii.c`)
 - unix2dos:    (included in `dos2unix.c`)
 - usleep:      (use `sleep` instead as it supports fractions and is POSIX)
+- uudecode
+- uuencode
 - vconfig
 - xxd:         (use `od` instead)
 ```

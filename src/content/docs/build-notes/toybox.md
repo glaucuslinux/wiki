@@ -15,6 +15,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## Configure
 - Do not run `scripts/genconfig.sh` before `make` as we already provide a working `make` in our `$PATH` (see `faq.html`)
 - Do not disable `TOYBOX_LIBCRYPTO` as it pulls in `lib/hash.c` implementations which make `*sum` commands at least 6-8 times slower
+- `md5sum.c` optionally links against `libcrypto` whereas `sha3sum.c` does not
 - `musl` recommends using `getconf` (and `iconv`?) from `toybox`
 - This symbol is always set: `TOYBOX_UTMPX=y`
 - `toybox`'s android commands and configuration only show when cross-compiling for android
@@ -64,6 +65,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `psmisc`
   - `toybox` is planning on providing `fuser`, `pstree`, `peekfd` and `prtstat` (but not `pslog` or `pstree.x11`)
 - `sdhcp`
+  - limited `dhcp6` implementation (`sdhcp` does not support `dhcpv6`)
 - `sed`
 - `shadow`
   - no `usermod` or `gpasswd`
@@ -139,6 +141,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - https://heirloom.sourceforge.net/sh.html
 - https://heirloom.sourceforge.net/tools.html
 - https://landley.net/notes.html
+- https://landley.net/toybox/code.html
 - https://landley.net/toybox/faq.html
 - https://landley.net/toybox/help.html
 - https://landley.net/toybox/index.html

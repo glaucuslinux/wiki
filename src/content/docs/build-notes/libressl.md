@@ -16,13 +16,15 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ## Configure
 - `asm` acceleration are enabled by default for `x86-64`
+- `nc` is disabled by default
+  - `nc` is short for `netcat`
+  - prefer `openbsd netcat` to `toybox netcat` (no `tls`) and `gnu netcat`
 - `--enable-libtls-only` only installs `libtls` for systems that use `openssl`
 
 ---
 
 ## Package
 - Provides `/etc/ssl/cert.pem` by default; no need for `ca-certificates`
-- Provides `nc`; short for `netcat` (prefer `openbsd netcat` to `gnu netcat`)
 
 ---
 
