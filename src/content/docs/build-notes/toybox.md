@@ -16,6 +16,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Do not run `scripts/genconfig.sh` before `make` as we already provide a working `make` in our `$PATH` (see `faq.html`)
 - Do not disable `TOYBOX_LIBCRYPTO` as it pulls in `lib/hash.c` implementations which make `*sum` commands at least 6-8 times slower
 - `md5sum.c` optionally links against `libcrypto` whereas `sha3sum.c` does not
+- `defconfig` enables `gunzip` but not `gzip` or `TOYBOX_LIBZ`
 - `musl` recommends using `getconf` (and `iconv`?) from `toybox`
 - This symbol is always set: `TOYBOX_UTMPX=y`
 - `toybox`'s android commands and configuration only show when cross-compiling for android
@@ -83,6 +84,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
   - `chattr` and `lsattr` use `ioctl()` and not `xattr()`; unlike `getfattr` and `setfattr`
 - `file`
   - limited `file` implementation
+  - no `libmagic`
 - `git`
   - use `got` instead?
 - `kbd`
@@ -122,6 +124,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `sbase` and `ubase` can be built as multicall binaries (`sbase-box` and `ubase-box` respectively) similar to busybox and toybox
 
 ## References
+### Offline
+- kconfig/android_miniconfig
+- kconfig/freebsd_miniconfig
+- kconfig/macos_miniconfig
+
+### Online
 - https://android.googlesource.com/platform/system/core/+/master/shell_and_utilities/README.md
 - https://apertis.org/concepts/distribution/coreutils-replacement/
 - https://codeberg.org/sewn/kiss-repo/commit/c7449c660d048034b3da358efe0a4d8526c8019b
@@ -131,6 +139,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - https://github.com/dcantrell/bsdutils
 - https://github.com/evilusean/Pysean/blob/main/NoBloatTools
 - https://github.com/ibara/baseutils
+- https://github.com/landley/toybox/issues/619
 - https://github.com/matijaskala/coreutils-bsd
 - https://github.com/mayfrost/guides/blob/master/ALTERNATIVES.md
 - https://github.com/oracle/solaris-userland

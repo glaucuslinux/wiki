@@ -22,6 +22,26 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
+## acl
+### Unnecessary
+```
+- chacl:   not
+- getfacl: not
+- setfacl: not
+```
+
+---
+
+## attr
+### Unnecessary
+```
+- attr:     not
+- getfattr: pending
+- setfattr: toybox
+```
+
+---
+
 ## bc (toybox)
 ### Necessary
 ```
@@ -164,7 +184,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - pr:        not
 - ptx:       not
 - runcon:    toybox  (android) (`selinux`)
-? shred:     toybox  (use `rm` instead)
+- shred:     toybox  (use `rm` instead)
 - stdbuf:    not
 - sum:       not     (deprecated, use `cksum` instead)
 - unexpand:  planned
@@ -198,7 +218,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - chattr:       toybox        (included in `lsattr.c`)
 ! e2fsck:       planned       (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
                               (`fsck.ext2`, `fsck.ext3` and `fsck.ext4` are symlinks to `e2fsck`)
-- lsattr:       toybox        (included in `lsattr.c`)
+- lsattr:       toybox
 ! mke2fs:       planned       (only for `ext2` and `ext3`) (see `toybox-0.8.13/www/roadmap.html`)
                               (`mkfs.ext2`, `mkfs.ext3` and `mkfs.ext4` are symlinks to `mke2fs`)
 ! resize2fs:    planned
@@ -416,8 +436,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ### Unnecessary
 ```
-? insmod:   toybox  (necessary for now because `modprobe` is pending)
-? rmmod:    toybox  (necessary for now because `modprobe` is pending)
+- insmod:   toybox  (necessary for now because `modprobe` is pending)
+- rmmod:    toybox  (necessary for now because `modprobe` is pending)
 ```
 
 ---
@@ -665,6 +685,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - acpi
 ? arp:           pending
+- crc32:         (included in `cksum.c`)
 ? crond:         pending
 ? crontab:       pending
 - dnsdomainname: (included in `hostname.c`)
@@ -672,7 +693,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - getconf:       (complements `musl`)
 - host
 - hostname
-? iconv:         (complements `musl`)
+- iconv:         (complements `musl`)
 ? ifconfig
 ? inotifyd
 - iotop:         (included in `ps.c`) (may also add `btop`)
@@ -690,6 +711,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ? ts
 ? tunctl
 ? watchdog
+- xxd:           (complements `od`)
 ```
 
 ### Unnecessary
@@ -703,23 +725,23 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - ftpget
 - ftpput:      (included in `ftpget.c`)
 - getfattr:    pending (`attr`)
-- gpiodetect:  (included in `gpiod.c`)
-- gpiofind:    (included in `gpiod.c`)
-- gpioget:     (included in `gpiod.c`)
-- gpioinfo:    (included in `gpiod.c`)
-- gpioset:     (included in `gpiod.c`)
+- gpiodetect:  (included in `gpiod.c`) (not for desktop use)
+- gpiofind:    (included in `gpiod.c`) (not for desktop use)
+- gpioget:     (included in `gpiod.c`) (not for desktop use)
+- gpioinfo:    (included in `gpiod.c`) (not for desktop use)
+- gpioset:     (included in `gpiod.c`) (not for desktop use)
 ! halt:        (included in `reboot.c`) (use `finit`'s `halt` symlink to `initctl`)
 - hd:          (use `od` instead)
 ! help:        (reserve `help` for the shell builtin instead) (use `toybox --help $command` or `toybox $command --help` instead)
 - hexedit:     (use `od` instead)
 - httpd
-- i2cdetect:   (included in `i2ctools.c`)
-- i2cdump:     (included in `i2ctools.c`)
-- i2cget:      (included in `i2ctools.c`)
-- i2cset:      (included in `i2ctools.c`)
-- i2ctransfer: (included in `i2ctools.c`)
+- i2cdetect:   (included in `i2ctools.c`) (not for desktop use)
+- i2cdump:     (included in `i2ctools.c`) (not for desktop use)
+- i2cget:      (included in `i2ctools.c`) (not for desktop use)
+- i2cset:      (included in `i2ctools.c`) (not for desktop use)
+- i2ctransfer: (included in `i2ctools.c`) (not for desktop use)
 - memeater:    (debugging)
-- microcom
+- microcom:    (not for desktop use)
 - mix:         (`oss`)
 - nbd-client:  (included in `nbd_client.c`)
 - nbd-server:  (included in `nbd_server.c`)
@@ -744,7 +766,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - uudecode
 - uuencode
 - vconfig
-- xxd:         (use `od` instead)
 ```
 
 ---
@@ -770,7 +791,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 * agetty:        not           (use `getty` instead) (`utmp`)
-? blkdiscard:    toybox        (necessary for now because `fstrim` is planned)
+- blkdiscard:    toybox        (necessary because `fstrim` is planned)
 - blkid:         toybox
 - blockdev:      toybox
 - cal:           toybox
@@ -798,7 +819,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - mount:         toybox
 - mountpoint:    toybox
 - nologin:       toybox        (see `news.html` as `roadmap.html` has not been updated yet)
-? pivot_root:    toybox        (provide `pivot_root` but use `switch_root` instead)
+- pivot_root:    toybox        (provide `pivot_root` but use `switch_root` instead)
 - prlimit:       toybox        (included in `ulimit.c`)
 - renice:        toybox
 - rfkill:        toybox        (see `news.html` as `roadmap.html` has not been updated yet)
