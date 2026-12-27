@@ -246,6 +246,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
+## file (toybox)
+### Necessary
+```
+- file: toybox
+```
+
+---
+
 ## findutils (toybox)
 ### Necessary
 ```
@@ -614,6 +622,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * groupmod:  planned
 - groups:    toybox        (included in `id.c`) (same as `id -Gn`) (`id` and `groups` were removed from `shadow` in `4.17.0`)
 - login:     toybox        (`utmp`)
+- mkpasswd:  toybox        (`mkpasswd` was removed from `shadow` in `4.0.10` but is still provided by `whois` project)
+                           (`openssl passwd` from `libressl` does not support `sha256` or `sha512`)
 - nologin:   toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - passwd:    toybox        (do not enable `PASSWD_SAD` as it adds code for no major benefits)
 - su:        toybox
@@ -638,7 +648,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - grpunconv: not
 - lastlog:   planned       (`utmp`)
 - logoutd:   not           (`logoutd` was removed from `shadow` in `4.20.0`)
-? mkpasswd:  toybox        (`mkpasswd` was removed from `shadow` in `4.0.10` but is still provided by `whois` project)
 - newgidmap: planned       (for containers, requires `nss`)
 - newgrp:    not           (`sg` is a symlink to `newgrp`) (may be needed for `docker`)
 - newuidmap: planned       (for containers, requires `nss`)
@@ -702,16 +711,16 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ? makedevs
 ? mdev:          pending
 - netstat
-? pwgen
+- pwgen:         (`openssl rand` could work with `-base64` and `-hex`)
 ? route:         pending
 ? sntp
 - strace:        pending
 ? syslogd:       pending
 - time:          (not provided by `yash`)
-? ts
+- ts
 ? tunctl
 ? watchdog
-- xxd:           (complements `od`)
+- xxd:           (complements `neatvi` and `od`)
 ```
 
 ### Unnecessary
@@ -720,7 +729,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - bootchartd:  pending
 - count:       (use `wc` instead)
 - devmem:      (not for desktop use)
-- dos2unix
+- dos2unix:    (`windows`)
 - freeramdisk: (for the older `initrd`, modern `initramfs` use `tmpfs`)
 - ftpget
 - ftpput:      (included in `ftpget.c`)
@@ -761,7 +770,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - tftp:        pending
 - udpsvd:      pending (included in `tcpsvd.c`)
 - unicode:     (included in `ascii.c`)
-- unix2dos:    (included in `dos2unix.c`)
+- unix2dos:    (included in `dos2unix.c`) (`windows`)
 - usleep:      (use `sleep` instead as it supports fractions and is POSIX)
 - uudecode
 - uuencode
@@ -822,6 +831,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - pivot_root:    toybox        (provide `pivot_root` but use `switch_root` instead)
 - prlimit:       toybox        (included in `ulimit.c`)
 - renice:        toybox
+- rev:           toybox
 - rfkill:        toybox        (see `news.html` as `roadmap.html` has not been updated yet)
 - setsid:        toybox
 - su:            toybox
@@ -904,7 +914,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - readprofile:   not
 - rename:        not mentioned (use `mv` instead as `roadmap.html` has not been updated yet)
 - resizepart:    not           (use `partprobe` or `blockdev --rereadpt` instead)
-? rev:           toybox
 ? rtcwake:       toybox
 - runuser:       not mentioned (use `su` instead)
 - script:        not

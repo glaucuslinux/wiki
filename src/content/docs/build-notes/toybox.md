@@ -33,6 +33,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `bzip2`
 - `coreutils`
 - `diffutils`
+- `file`
+  - no `libmagic`
 - `findutils`
   - `toybox find` is approximately two times slower
   - `find -delete` is not POSIX but `toybox find` supports it still
@@ -82,9 +84,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `e2fsprogs`
   - no `ext4` support
   - `chattr` and `lsattr` use `ioctl()` and not `xattr()`; unlike `getfattr` and `setfattr`
-- `file`
-  - limited `file` implementation
-  - no `libmagic`
 - `git`
   - use `got` instead?
 - `kbd`
