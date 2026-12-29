@@ -455,8 +455,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 - bsdcpio:  toybox        (use `cpio` instead)
-! bsdtar:   toybox        (use `tar` instead)
-! bsdunzip: planned       (see `status.html` as `tests/unzip.test` are for hosts with `libziparchive` like Android)
+- bsdtar:   toybox        (use `tar` instead)
+* bsdunzip: planned       (see `status.html` as `tests/unzip.test` are for hosts with `libziparchive` like Android)
+                          (use `cmake -E tar xf archive.zip` instead)
 ```
 
 ### Unnecessary
@@ -704,7 +705,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - hostname
 - iconv:         (complements `musl`)
 ? ifconfig
-? inotifyd
 - iotop:         (included in `ps.c`) (may also add `btop`)
 ? klogd:         pending
 ? lsof:          pending
@@ -749,6 +749,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - i2cget:      (included in `i2ctools.c`) (not for desktop use)
 - i2cset:      (included in `i2ctools.c`) (not for desktop use)
 - i2ctransfer: (included in `i2ctools.c`) (not for desktop use)
+- inotifyd
 - memeater:    (debugging)
 - microcom:    (not for desktop use)
 - mix:         (`oss`)

@@ -52,9 +52,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
     - not using `-H newc` causes cpio magic coruption instead (does not panic though)
     - see `faq.html` as it mentions that `toybox cpio` does not accept synthetic filesystem metadata
   - `toybox tar`
-    - approximately 1.5 to two times slower
+    - roughly 1.5x slower when extracting archives
     - supports `--no-same-owner` as `o`
     - supports `-P` but only when creating archives
+    - supports `--use-compress-program` but only with a single argument (we can use `ZSTD_NBTHREADS=0` instead of `-T0`)
 - `parted`'s `partprobe`
 - `patch`
   - `toybox`'s `patch` already does `--no-backup-if-mismatch` by default
