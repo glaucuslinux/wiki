@@ -3,6 +3,12 @@ title: filc
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## binary drops
+- glaucus will attempt to use a `pizfix` slice for bootstrap stages 1 and 2:
+  - we can keep the directory structure of `pizfix/` and do relevant `/usr` symlinks like `pizlix`
+  - or we can modify with `patchelf` and merge our cross compiled stuff with `pizfix/`'s but that is cumbersome
+- `pizlix` still does binary drops for stuff like `libpizlo.so`, `libc++` and `libc++abi`
+
 ## key
 - the term plain `c` is used instead of `yoloc` for clarity
 - the term `sysroot` is used instead of `pizfix` slice
@@ -12,6 +18,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `filc` runtime is `libpizlo.so` and `filc_crt.o` combined
 - runtime is written in plain `c`
 - runtime links against plain `libc`
+- runtime is bigger and involves a different `abi` than plain `c`
 - "x" `libc` compiled with `filc` sits on top of the runtime
 - "y" userland sits on top of the "x" libc
 - `filc` uses the same `libc` twice (where `x` could be `musl`):
@@ -88,17 +95,30 @@ description: An opinionated Linux® distribution based on musl libc and toybox
   - `lib_gcverify/`: contains a version of `libpizlo.so` with `gc` verifier enabled when pointed to using `LD_LIBRARY_PATH` (makes the `gc` a lot slower) (can also be enabled using `FUGC_VERIFY=1`)
   - `lib_test_gcverify/`: contains a version of `libpizlo.so` with internal assertions and the `gc` verifier enabled
 
+## misc
+- `filc` handles linking using a combination of the `filc` runtime and a modified `elf` linker
+- `minilute` is a minimal `luau` interpreter for running `sarcasm`'s `.luau` scripts
+
 ## References
 - https://fil-c.org/
+- https://fil-c.org/calling_convention
+- https://fil-c.org/context_switches
+- https://fil-c.org/documentation
 - https://fil-c.org/extern_fil
 - https://fil-c.org/fugc
+- https://fil-c.org/gimso
+- https://fil-c.org/how
 - https://fil-c.org/installation
-- https://fil-c.org/invisicaps.html
+- https://fil-c.org/invisicaps
+- https://fil-c.org/invisicaps_by_example
 - https://fil-c.org/optfil
 - https://fil-c.org/peregrine
 - https://fil-c.org/pizfix
 - https://fil-c.org/pizlix
+- https://fil-c.org/pizlix#details
+- https://fil-c.org/programs_that_work
 - https://fil-c.org/runtime
 - https://fil-c.org/safepoints
+- https://fil-c.org/seccomp
 - https://github.com/mbrock/filnix
 - https://gitlab.cr.yp.to/djb/filian

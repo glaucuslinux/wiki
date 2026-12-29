@@ -311,5 +311,6 @@ patch -p0 ...
 - https://wiki.archlinux.org/title/PKGBUILD
 - https://wiki.archlinux.org/title/Pacman/Rosetta
 - https://wiki.archlinux.org/title/creating_packages
+- https://wiki.debian.org/PackagingTools
 - https://wiki.debian.org/ReduceDebian
 - https://wiki.gentoo.org/wiki/Stage_file
