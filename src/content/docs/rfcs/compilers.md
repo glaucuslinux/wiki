@@ -10,7 +10,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ## Compilers that can build `grep`
 - clang (and filc):
-  - https://fil-c.org/pizlix
+  - https://fil-c.org/
+  - pizfix musl slice can be used to further shorten the bootstrap
+  - optfil and pizlix use glibc
+  - peregrine filc (perefil) uses cosmopolitan libc
   - filc is capable of building lfs
     - up to 4 to 6 times slower
     - up to 8 to 20 times bigger (example below); probably due to "InvisiCaps"

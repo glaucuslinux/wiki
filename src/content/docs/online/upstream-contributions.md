@@ -316,6 +316,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - Issue #486: [`install` does not handle the creation of `drwxr-s---` correctly](https://github.com/landley/toybox/issues/486)
 - Issue #519: [`blkid -L` shows wrong output](https://github.com/landley/toybox/issues/519)
 - Issue #523: [`grep` hangs indefinitely on FIFO files](https://github.com/landley/toybox/issues/523)
+- Pull Request #4: [`passwd`: fix default algorithm in help text](https://codeberg.org/landley/toybox/pulls/4)
 - Pull Request #182: [Convert scripts (aside from the ones used for testing) to POSIX sh](https://github.com/landley/toybox/pull/182#issuecomment-1546415805)
 - Pull Request #345: [Fix typos](https://github.com/landley/toybox/pull/345)
 - Pull Request #524: [Add `hwdata` path to `lsusb`/`lspci`](https://github.com/landley/toybox/pull/524)

@@ -25,6 +25,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
   - we already provide a custom `init` script in our `initramfs` to `switch_root`
   - we are already using `finit` as the default init system later on
   - `oneit` spawns a single child process and reaps zombies until it exits
+- Do not disable recursive execution optimization `CONFIG_TOYBOX_NORECURSE` as it is slower and disabling it is mainly for `android`
 
 ## Replaces
 - `bc`

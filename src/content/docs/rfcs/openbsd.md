@@ -11,10 +11,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
   - `compiler-rt`
   - `libc++`
   - `libc++abi`
-- no initramfs
-- no pam
-- no systemd
-- no udev; hotplugd/devd/libudev-devd instead
+- no `initramfs`
+- no `iproute2`
+- no `pam`
+- no `systemd`
+- no `udev`; `hotplugd`/`devd`/`libudev-devd` instead
 - relies on separate non-free firmware blobs not in `base`; hyperbola bsd aims to remove these blobs
 
 ## Security

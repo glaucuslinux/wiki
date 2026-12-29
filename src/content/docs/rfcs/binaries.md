@@ -13,7 +13,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - "$binary: planned":       "$binary" planned but not implemented yet by "toybox"
 - "$binary: not":           "$binary" not planned by "toybox"
 - "$binary: not mentioned": "$binary" not mentioned at all by "toybox" ("grep" shows nothing)
-- "! $binary:":             "$binary" provided by its original "## $package" and not by "toybox"
+- "! $binary:":             "$binary" provided by another "## $package" (the original package in most cases) and not by "toybox"
 - "# $binary:":             "$binary" currently not necessary but may become necessary in the future
 - "* $binary:":             "$binary" is necessary regarding of implementation status by "toybox"
 - "? $binary:":             "$binary" still being evaluated if necessary or not
@@ -329,15 +329,10 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
 ## iproute2 (toybox)
-### Necessary
-```
-* ip:        pending
-```
-
 ### Unnecessary
 ```
 - arpd:      not mentioned
-? bridge:    not mentioned (use `brctl` instead)
+- bridge:    not mentioned (use `brctl` instead)
 - ctstat:    not mentioned (symlink to `lnstat`)
 - dcb:       not mentioned (requires `libmnl`)
 - devlink:   not mentioned (requires `libmnl`)
@@ -345,6 +340,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - genl:      not mentioned
 - ifcfg:     not mentioned (removed in `5.16.0`)
 - ifstat:    not mentioned
+- ip:        pending       (use `ifconfig` instead)
 - lnstat:    not mentioned
 - netshaper: not mentioned (requires `libmnl`)
 - nstat:     not mentioned
@@ -368,7 +364,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - ping:        toybox (`ping4` and `ping6` are legacy symlinks to `ping`)
 - ping6:       toybox (included in `ping.c`)
-* tracepath:   planned (see `status.html`) (`tracepath6` is a legacy symlink to `tracepath`)
 ```
 
 ### Unnecessary
@@ -381,6 +376,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - rarpd:       not mentioned
 - rdisc:       not mentioned
 - tftpd:       pending
+- tracepath:   planned (see `status.html`) (`tracepath6` is a legacy symlink to `tracepath`)
 - traceroute:  pending
 - traceroute6: pending (included in `traceroute.c`)
 ```
@@ -450,14 +446,13 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ---
 
-## libarchive
-- glaucus only uses `cpio` from `toybox`
+## libarchive (toybox)
 ### Necessary
 ```
 - bsdcpio:  toybox        (use `cpio` instead)
 - bsdtar:   toybox        (use `tar` instead)
-* bsdunzip: planned       (see `status.html` as `tests/unzip.test` are for hosts with `libziparchive` like Android)
-                          (use `cmake -E tar xf archive.zip` instead)
+! bsdunzip: planned       (use `cmake -E tar xf archive.zip` instead)
+                          (see `status.html` as `tests/unzip.test` are for hosts with `libziparchive` like Android)
 ```
 
 ### Unnecessary
@@ -649,9 +644,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - grpunconv: not
 - lastlog:   planned       (`utmp`)
 - logoutd:   not           (`logoutd` was removed from `shadow` in `4.20.0`)
-- newgidmap: planned       (for containers, requires `nss`)
+- newgidmap: planned       (containers) (requires `nss`)
 - newgrp:    not           (`sg` is a symlink to `newgrp`) (may be needed for `docker`)
-- newuidmap: planned       (for containers, requires `nss`)
+- newuidmap: planned       (containers) (requires `nss`)
 - newusers:  planned
 - pwck:      not
 - pwconv:    not           (`lfs` enables `shadow`ed passwords using `pwconv`)
@@ -704,21 +699,17 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - host
 - hostname
 - iconv:         (complements `musl`)
-? ifconfig
+- ifconfig
 - iotop:         (included in `ps.c`) (may also add `btop`)
 ? klogd:         pending
-? lsof:          pending
-? makedevs
-? mdev:          pending
+- lsof:          pending
 - netstat
 - pwgen:         (`openssl rand` could work with `-base64` and `-hex`)
-? route:         pending
 ? sntp
 - strace:        pending
 ? syslogd:       pending
 - time:          (not provided by `yash`)
 - ts
-? tunctl
 ? watchdog
 - xxd:           (complements `neatvi` and `od`)
 ```
@@ -727,6 +718,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 - ascii
 - bootchartd:  pending
+- brctl:       pending
 - count:       (use `wc` instead)
 - devmem:      (not for desktop use)
 - dos2unix:    (`windows`)
@@ -739,7 +731,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - gpioget:     (included in `gpiod.c`) (not for desktop use)
 - gpioinfo:    (included in `gpiod.c`) (not for desktop use)
 - gpioset:     (included in `gpiod.c`) (not for desktop use)
-! halt:        (included in `reboot.c`) (use `finit`'s `halt` symlink to `initctl`)
+! halt:        (included in `reboot.c`) (use `finit`'s `halt` symlink to `initctl` instead)
 - hd:          (use `od` instead)
 ! help:        (reserve `help` for the shell builtin instead) (use `toybox --help $command` or `toybox $command --help` instead)
 - hexedit:     (use `od` instead)
@@ -750,6 +742,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - i2cset:      (included in `i2ctools.c`) (not for desktop use)
 - i2ctransfer: (included in `i2ctools.c`) (not for desktop use)
 - inotifyd
+- makedevs:    (use `mknod` instead)
+- mdev:        pending (use `finit`'s `keventd` instead)
 - memeater:    (debugging)
 - microcom:    (not for desktop use)
 - mix:         (`oss`)
@@ -758,17 +752,19 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - nbd_client
 - nbd_server
 - oneit:       (use the custom `init` script in our `initramfs` to `switch_root` instead then use `finit`)
-- poweroff:    (included in `reboot.c`) (use `finit`'s `poweroff` symlink to `initctl`)
+- poweroff:    (included in `reboot.c`) (use `finit`'s `poweroff` symlink to `initctl` instead)
 - readahead
 ! readelf:     (use `llvm-readelf` instead)
-! reboot:      (use `finit`'s `reboot` symlink to `initctl`)
+! reboot:      (use `finit`'s `reboot` symlink to `initctl` instead)
+- route:         pending (use `netstat -r` instead)
 - setfattr:    (`attr`)
 - sha3sum
-! strings      (use `llvm-strings` instead)
+! strings:     (use `llvm-strings` instead)
 - tcpsvd:      pending
 - telnet:      pending
 - telnetd:     pending
 - tftp:        pending
+- tunctl:      (containers)
 - udpsvd:      pending (included in `tcpsvd.c`)
 - unicode:     (included in `ascii.c`)
 - unix2dos:    (included in `dos2unix.c`) (`windows`)
@@ -813,6 +809,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * fdisk:         pending       (use `gptfdisk` instead?)
 - flock:         toybox
 * fsck:          pending
+- fsfreeze:      toybox
 * fstrim:        planned       (`util-linux` version requires `libmount`)
 - getopt:        toybox
 * getty:         pending
@@ -834,12 +831,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - renice:        toybox
 - rev:           toybox
 - rfkill:        toybox        (see `news.html` as `roadmap.html` has not been updated yet)
+- rtcwake:       toybox
 - setsid:        toybox
 - su:            toybox
 - swapoff:       toybox
 - swapon:        toybox
 - switch_root:   toybox
 - taskset:       toybox
+- uclampset:     toybox
 - umount:        toybox
 - uuidgen:       toybox
 ```
@@ -874,7 +873,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - findmnt:       planned       (use `cat /proc/mounts`, `df`, `mount` or `mountpoint` instead)
 - fsck.cramfs:   not
 - fsck.minix:    not
-? fsfreeze:      toybox
 - getino:        not mentioned
 - hardlink:      not mentioned
 - hexdump:       pending       (use `od` instead)
@@ -891,7 +889,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - look:          not           (use `grep '^pattern'` instead)
 - lsclocks:      not mentioned
 - lscpu:         planned (use `cat /proc/cpuinfo` instead)
-- lsfd:          not mentioned (toybox provides the older `lsof` instead)
+- lsfd:          not mentioned (use `lsof` instead)
 - lsipc:         not
 - lsirq:         not mentioned
 - lslocks:       not
@@ -915,7 +913,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - readprofile:   not
 - rename:        not mentioned (use `mv` instead as `roadmap.html` has not been updated yet)
 - resizepart:    not           (use `partprobe` or `blockdev --rereadpt` instead)
-? rtcwake:       toybox
 - runuser:       not mentioned (use `su` instead)
 - script:        not
 - scriptlive:    not mentioned
@@ -929,7 +926,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - sulogin:       pending
 - swaplabel:     not
 - tunelp:        not mentioned
-? uclampset:     toybox
 - ul:            not
 - unshare:       toybox        (included in `nsenter.c`)
 - utmpdump:      not           (`utmp`)
