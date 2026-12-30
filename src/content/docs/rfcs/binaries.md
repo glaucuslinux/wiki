@@ -610,7 +610,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## shadow (toybox)
 ### Necessary
 ```
+* addgroup:  pending (included in `groupadd.c`)
+* adduser:   pending (included in `useradd.c`)
 * chsh:      pending
+* delgroup:  pending (included in `groupdel.c`)
+* deluser:   pending (included in `userdel.c`)
 - gpasswd:   not
 * groupadd:  pending
 * groupdel:  pending
