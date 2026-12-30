@@ -14,7 +14,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - "$binary: not":           "$binary" not planned by "toybox"
 - "$binary: not mentioned": "$binary" not mentioned at all by "toybox" ("grep" shows nothing)
 - "! $binary:":             "$binary" provided by another "## $package" (the original package in most cases) and not by "toybox"
-- "# $binary:":             "$binary" currently not necessary but may become necessary in the future
 - "* $binary:":             "$binary" is necessary regarding of implementation status by "toybox"
 - "? $binary:":             "$binary" still being evaluated if necessary or not
 ```
@@ -589,7 +588,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Necessary
 ```
 * dhcp:       pending
-? dhcp6:      pending
+* dhcp6:      pending
 ```
 
 ### Unnecessary
@@ -689,7 +688,6 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Useful to have
 ```
 - acpi
-? arp:           pending
 - crc32:         (included in `cksum.c`)
 ? crond:         pending
 ? crontab:       pending
@@ -716,6 +714,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 
 ### Unnecessary
 ```
+- arp:         pending
 - ascii
 - bootchartd:  pending
 - brctl:       pending
@@ -754,12 +753,12 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - oneit:       (use the custom `init` script in our `initramfs` to `switch_root` instead then use `finit`)
 - poweroff:    (included in `reboot.c`) (use `finit`'s `poweroff` symlink to `initctl` instead)
 - readahead
-! readelf:     (use `llvm-readelf` instead)
+! readelf:     (necessary for now until `filc` is capable of building `llvm binary utilities`) (use `llvm-readelf` instead)
 ! reboot:      (use `finit`'s `reboot` symlink to `initctl` instead)
-- route:         pending (use `netstat -r` instead)
+- route:       pending (use `netstat -r` instead)
 - setfattr:    (`attr`)
 - sha3sum
-! strings:     (use `llvm-strings` instead)
+! strings:     (necessary for now until `filc` is capable of building `llvm binary utilities`) (use `llvm-strings` instead)
 - tcpsvd:      pending
 - telnet:      pending
 - telnetd:     pending
@@ -811,6 +810,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 * fsck:          pending
 - fsfreeze:      toybox
 * fstrim:        planned       (`util-linux` version requires `libmount`)
+- fstype:        toybox        (included in `blkid.c`)
 - getopt:        toybox
 * getty:         pending
 ? hwclock:       toybox        (use `finit`'s `rtc` plugin instead?)

@@ -3,11 +3,17 @@ title: filc
 description: An opinionated Linux® distribution based on musl libc and toybox
 ---
 
+## current status
+- `pizfix` which targets `musl` only runs on `glibc` hosts (issue #218)
+- `pizfix` is still unable to build `clang`/`llvm` for the target (the same binaries may be used to cross compile for stage 1 then natively compile for stage 2 given what set of flags is passed)
+- `mesa` support and the rest of the graphics stack is still lacking
+
 ## binary drops
 - glaucus will attempt to use a `pizfix` slice for bootstrap stages 1 and 2:
   - we can keep the directory structure of `pizfix/` and do relevant `/usr` symlinks like `pizlix`
   - or we can modify with `patchelf` and merge our cross compiled stuff with `pizfix/`'s but that is cumbersome
 - `pizlix` still does binary drops for stuff like `libpizlo.so`, `libc++` and `libc++abi`
+- will remove `fortify-headers` once `filc` is used as it will become redundant
 
 ## key
 - the term plain `c` is used instead of `yoloc` for clarity
@@ -121,4 +127,5 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - https://fil-c.org/safepoints
 - https://fil-c.org/seccomp
 - https://github.com/mbrock/filnix
+- https://github.com/pizlonator/fil-c/issues/218
 - https://gitlab.cr.yp.to/djb/filian
