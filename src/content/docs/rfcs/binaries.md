@@ -58,7 +58,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - `toybox` provides the binaries while `bzip2` provides the headers and libraries
 ### Necessary
 ```
-* bzip2:        not
+* bzip2:        planned       (see `status.html` as `roadmap.html` has not been updated yet)
 - bunzip2:      toybox        (included in `bzcat.c`)
 - bzcat:        toybox
 ```
@@ -111,7 +111,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - fold:      toybox
 - groups:    toybox  (included in `id.c`) (same as `id -Gn`)
 - head:      toybox
-? hostid:    toybox  (example)
+? hostid:    toybox  (example implementation as `status.html` says it has not been started yet)
 - id:        toybox
 - install:   toybox  (included in `cp.c`)
 - ln:        toybox
@@ -179,7 +179,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - link:      toybox  (use `ln` instead)
 - numfmt:    planned
 - pathchk:   not
-- pinky:     not
+- pinky:     planned (see `status.html` as `roadmap.html` has not been updated yet)
 - pr:        not
 - ptx:       not
 - runcon:    toybox  (android) (`selinux`)
@@ -188,7 +188,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - sum:       not     (deprecated, use `cksum` instead)
 - unexpand:  planned
 - unlink:    toybox  (use `ln` and `rm` instead)
-- users:     not
+- users:     planned (see `status.html` as `roadmap.html` has not been updated yet)
 - vdir:      not     (use `ls` instead)
 - who:       toybox  (`utmp`)
 ```
@@ -340,6 +340,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - ifcfg:     not mentioned (removed in `5.16.0`)
 - ifstat:    not mentioned
 - ip:        pending       (use `ifconfig` instead)
+- ipaddr:    pending       (included in `ip.c`)
+- iplink:    pending       (included in `ip.c`)
+- iproute:   pending       (included in `ip.c`)
+- iprule:    pending       (included in `ip.c`)
+- iptunnel:  pending       (included in `ip.c`)
 - lnstat:    not mentioned
 - netshaper: not mentioned (requires `libmnl`)
 - nstat:     not mentioned
@@ -431,7 +436,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## kmod (toybox)
 ### Necessary
 ```
-* depmod:   not     (mentioned in `modprobe.c`)
+* depmod:   planned (mentioned in `modprobe.c`) (see `status.html` as `roadmap.html` has not been updated yet)
 - lsmod:    toybox
 - modinfo:  toybox
 * modprobe: pending
@@ -589,12 +594,14 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ```
 * dhcp:       pending
 * dhcp6:      pending
+* udhcpc:     planned (see `status.html`)
 ```
 
 ### Unnecessary
 ```
 - dhcpd:      pending
 - dumpleases: pending
+- udhcpd:     planned (see `status.html`)
 ```
 
 ---
@@ -637,6 +644,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - chfn:      planned
 - chgpasswd: not
 - chpasswd:  planned       (may be needed to set passwords automatically when installing)
+                           (see `roadmap.html` as `status.html` has not been updated yet)
 - dpasswd:   not mentioned (`dpasswd` was removed from `shadow` in `4.0.4`)
 - expiry:    not           (`expiry` was removed from `shadow` in `4.20.0`)
 - faillog:   not
@@ -645,10 +653,11 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - grpck:     not
 - grpconv:   not           (`lfs` enables `shadow`ed group passwords using `pwconv`)
 - grpunconv: not
-- lastlog:   planned       (`utmp`)
+- lastlog:   planned       (`utmp`) (see `roadmap.html` as `status.html` has not been updated yet)
 - logoutd:   not           (`logoutd` was removed from `shadow` in `4.20.0`)
 - newgidmap: planned       (containers) (requires `nss`)
-- newgrp:    not           (`sg` is a symlink to `newgrp`) (may be needed for `docker`)
+- newgrp:    planned       (`sg` is a symlink to `newgrp`) (may be needed for `docker`)
+                           (see `status.html` as `roadmap.html` has not been updated yet)
 - newuidmap: planned       (containers) (requires `nss`)
 - newusers:  planned
 - pwck:      not
@@ -825,6 +834,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - login:         toybox        (`utmp`)
 - losetup:       toybox
 * lsblk:         planned       (use `blkid` and `cat /proc/partitions` instead)
+                               (see `roadmap.html` as `status.html` has not been updated yet)
 - mcookie:       toybox        (may be needed for `xwayland`)
 - mkswap:        toybox
 - mount:         toybox
@@ -850,6 +860,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ### Unnecessary
 ```
 - addpart:       planned       (use `partprobe` or `blockdev --rereadpt` instead)
+                               (see `roadmap.html` as `status.html` has not been updated yet)
 - bits:          not
 - blkpr:         not mentioned
 - blkzone:       not
@@ -873,8 +884,9 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - fadvise:       not mentioned
 - fdformat:      not
 - fincore:       not
-- findfs:        planned       (use `blkid` instead)
+- findfs:        planned       (use `blkid` instead) (see `roadmap.html` as `status.html` has not been updated yet)
 - findmnt:       planned       (use `cat /proc/mounts`, `df`, `mount` or `mountpoint` instead)
+                               (see `roadmap.html` as `status.html` has not been updated yet)
 - fsck.cramfs:   not
 - fsck.minix:    not
 - getino:        not mentioned
@@ -899,8 +911,8 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 - lslocks:       not
 - lslogins:      not           (`utmp`)
 - lsmem:         not
-- lsns:          planned
-- mesg:          not
+- lsns:          planned (see `roadmap.html` as `status.html` has not been updated yet)
+- mesg:          planned (see `status.html` as `roadmap.html` has not been updated yet)
 - mkfs.bfs:      not
 - mkfs.cramfs:   not
 - mkfs.minix:    not
@@ -926,7 +938,7 @@ description: An opinionated Linux® distribution based on musl libc and toybox
                                (`i386`, `uname26` and `x86_64` are not planned)
 - setpriv:       not mentioned
 - setterm:       not
-- sfdisk:        not           (may be needed when installing)
+- sfdisk:        planned       (may be needed when installing) (see `status.html` as `roadmap.html` has not been updated yet)
 - sulogin:       pending
 - swaplabel:     not
 - tunelp:        not mentioned
@@ -958,32 +970,32 @@ description: An opinionated Linux® distribution based on musl libc and toybox
 ## xz
 ### Necessary
 ```
-! unxz:     planned       (symlink to `xz`)
+! unxz:     planned       (symlink to `xz`) (see `roadmap.html` as `status.html` has not been updated yet)
 ! xz:       not mentioned
 ! xzcat:    pending       (symlink to `xz`)
 ```
 ### Unnecessary
 ```
 - lzcat:    planned       (symlink to `xz`)
-- lzcmp:    planned       (symlink to `xzdiff`)
-- lzdiff:   planned       (symlink to `xzdiff`)
-- lzegrep:  planned       (symlink to `xzgrep`)
-- lzfgrep:  planned       (symlink to `xzgrep`)
-- lzgrep:   planned       (symlink to `xzgrep`)
-- lzless:   planned       (symlink to `xzless`)
+- lzcmp:    planned       (symlink to `xzdiff`) (see `roadmap.html` as `status.html` has not been updated yet)
+- lzdiff:   planned       (symlink to `xzdiff`) (see `roadmap.html` as `status.html` has not been updated yet)
+- lzegrep:  planned       (symlink to `xzgrep`) (see `roadmap.html` as `status.html` has not been updated yet)
+- lzfgrep:  planned       (symlink to `xzgrep`) (see `roadmap.html` as `status.html` has not been updated yet)
+- lzgrep:   planned       (symlink to `xzgrep`) (see `roadmap.html` as `status.html` has not been updated yet)
+- lzless:   planned       (symlink to `xzless`) (see `roadmap.html` as `status.html` has not been updated yet)
 - lzma:     not mentioned (symlink to `xz`)
-- lzmadec:  planned
-- lzmainfo: planned
-- lzmore:   planned       (symlink to `xzmore`)
-- unlzma:   planned       (symlink to `xz`)
-- xzcmp:    planned       (symlink to `xzdiff`)
-- xzdec:    planned
-- xzdiff:   planned
-- xzegrep:  planned       (symlink to `xzgrep`)
-- xzfgrep:  planned       (symlink to `xzgrep`)
-- xzgrep:   planned
-- xzless:   planned
-- xzmore:   planned
+- lzmadec:  planned       (see `roadmap.html` as `status.html` has not been updated yet)
+- lzmainfo: planned       (see `roadmap.html` as `status.html` has not been updated yet)
+- lzmore:   planned       (symlink to `xzmore`) (see `roadmap.html` as `status.html` has not been updated yet)
+- unlzma:   planned       (symlink to `xz`) (see `roadmap.html` as `status.html` has not been updated yet)
+- xzcmp:    planned       (symlink to `xzdiff`) (see `roadmap.html` as `status.html` has not been updated yet)
+- xzdec:    planned       (see `roadmap.html` as `status.html` has not been updated yet)
+- xzdiff:   planned       (see `roadmap.html` as `status.html` has not been updated yet)
+- xzegrep:  planned       (symlink to `xzgrep`) (see `roadmap.html` as `status.html` has not been updated yet)
+- xzfgrep:  planned       (symlink to `xzgrep`) (see `roadmap.html` as `status.html` has not been updated yet)
+- xzgrep:   planned       (see `roadmap.html` as `status.html` has not been updated yet)
+- xzless:   planned       (see `roadmap.html` as `status.html` has not been updated yet)
+- xzmore:   planned       (see `roadmap.html` as `status.html` has not been updated yet)
 ```
 
 ---
